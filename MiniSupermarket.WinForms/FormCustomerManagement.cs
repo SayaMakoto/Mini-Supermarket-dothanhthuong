@@ -33,7 +33,7 @@ namespace MiniSupermarket.WinForms
             if (SessionManager.CurrentRole != "Admin")
             {
                 btnDelete.Enabled = false;
-                btnDelete.Text = "Xóa (Chỉ Admin)";
+                btnDelete.Text = "Xóa";
             }
 
             // Hiển thị thông tin vai trò đang đăng nhập trên tiêu đề Form
