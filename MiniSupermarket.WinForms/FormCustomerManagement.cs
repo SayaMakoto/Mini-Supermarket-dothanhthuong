@@ -1,13 +1,26 @@
+using System.Net.Http.Headers;
 using System.Net.Http.Json;
 
 namespace MiniSupermarket.WinForms
 {
     public partial class FormCustomerManagement : Form
     {
-        private static readonly HttpClient _client = new()
+        // Tạo HttpClient gửi kèm JWT để gọi các API khách hàng được bảo vệ
+        private HttpClient GetAuthenticatedClient()
         {
-            BaseAddress = new Uri("https://localhost:7077/api/")
-        };
+            var client = new HttpClient
+            {
+                BaseAddress = new Uri("https://localhost:7077/api/")
+            };
+
+            // Đính kèm Token vào Header theo chuẩn Bearer Authentication
+            if (!string.IsNullOrWhiteSpace(SessionManager.JwtToken))
+            {
+                client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", SessionManager.JwtToken);
+            }
+
+            return client;
+        }
 
         public FormCustomerManagement()
         {
@@ -16,17 +29,26 @@ namespace MiniSupermarket.WinForms
 
         private async void FormCustomerManagement_Load(object sender, EventArgs e)
         {
-            if (cboMembershipRank.Items.Count > 0)
-                cboMembershipRank.SelectedIndex = 0;
+            // Phân quyền giao diện: Chỉ Admin mới được phép thao tác nút Xóa khách hàng
+            if (SessionManager.CurrentRole != "Admin")
+            {
+                btnDelete.Enabled = false;
+                btnDelete.Text = "Xóa (Chỉ Admin)";
+            }
+
+            // Hiển thị thông tin vai trò đang đăng nhập trên tiêu đề Form
+            this.Text = $"Quản lý Khách hàng - Quyền hiện tại: {SessionManager.CurrentRole}";
 
             await LoadCustomersAsync();
         }
+
 
         private async Task LoadCustomersAsync()
         {
             try
             {
-                var customers = await _client.GetFromJsonAsync<List<CustomerDto>>("customers");
+                using var client = GetAuthenticatedClient();
+                var customers = await client.GetFromJsonAsync<List<CustomerDto>>("customers");
                 dataGridView1.DataSource = customers;
                 ConfigureCustomerGrid();
             }
@@ -72,7 +94,8 @@ namespace MiniSupermarket.WinForms
 
             try
             {
-                var response = await _client.PostAsJsonAsync("customers", newCustomer);
+                using var client = GetAuthenticatedClient();
+                var response = await client.PostAsJsonAsync("customers", newCustomer);
                 if (!response.IsSuccessStatusCode)
                 {
                     MessageBox.Show("Thêm khách hàng thất bại. Hãy kiểm tra thông tin và số điện thoại có bị trùng không.",
@@ -115,7 +138,8 @@ namespace MiniSupermarket.WinForms
 
             try
             {
-                var response = await _client.PutAsJsonAsync($"customers/{id}", updateCustomer);
+                using var client = GetAuthenticatedClient();
+                var response = await client.PutAsJsonAsync($"customers/{id}", updateCustomer);
                 if (!response.IsSuccessStatusCode)
                 {
                     MessageBox.Show("Cập nhật khách hàng thất bại.", "Lỗi",
@@ -150,7 +174,8 @@ namespace MiniSupermarket.WinForms
 
             try
             {
-                var response = await _client.DeleteAsync($"customers/{id}");
+                using var client = GetAuthenticatedClient();
+                var response = await client.DeleteAsync($"customers/{id}");
                 if (!response.IsSuccessStatusCode)
                 {
                     MessageBox.Show("Xóa khách hàng thất bại.", "Lỗi",
@@ -181,7 +206,8 @@ namespace MiniSupermarket.WinForms
             try
             {
                 string escapedKeyword = Uri.EscapeDataString(keyword);
-                var result = await _client.GetFromJsonAsync<List<CustomerDto>>(
+                using var client = GetAuthenticatedClient();
+                var result = await client.GetFromJsonAsync<List<CustomerDto>>(
                     $"customers/search?keyword={escapedKeyword}");
                 dataGridView1.DataSource = result;
                 ConfigureCustomerGrid();
@@ -240,6 +266,11 @@ namespace MiniSupermarket.WinForms
         {
             MessageBox.Show("Không thể kết nối tới API: " + ex.Message, "Lỗi",
                 MessageBoxButtons.OK, MessageBoxIcon.Error);
+        }
+
+        private void dataGridView1_CellContentClick(object sender, DataGridViewCellEventArgs e)
+        {
+
         }
     }
 
