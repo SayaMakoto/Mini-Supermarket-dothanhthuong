@@ -28,6 +28,11 @@ namespace MiniSupermarket.WinForms
             ShowChildForm(new FormCustomerManagement());
         }
 
+        private void btnProducts_Click(object sender, EventArgs e)
+        {
+            ShowChildForm(new FormProductManagement());
+        }
+
         // Hiển thị form quản lý được chọn bên phải của sidebar
         private void ShowChildForm(Form childForm)
         {

@@ -11,6 +11,7 @@ namespace MiniSupermarket.API.Data
         // Khai báo các bảng dữ liệu ánh xạ từ Model
         public DbSet<Category> Categories { get; set; }
         public DbSet<Product> Products { get; set; }
+        public DbSet<Customer> Customers { get; set; }
 
         // Cấu hình dữ liệu mồi ban đầu (Data Seeding)
         protected override void OnModelCreating(ModelBuilder modelBuilder)
@@ -43,6 +44,12 @@ namespace MiniSupermarket.API.Data
                 new Product { ProductId = 13, Barcode = "8938501000134", ProductName = "Gạo lứt hữu cơ túi 1 kg", Price = 45000m, StockQuantity = 22, CategoryId = 5 },
                 new Product { ProductId = 14, Barcode = "8938501000141", ProductName = "Hạt điều rang không muối", Price = 120000m, StockQuantity = 15, CategoryId = 5 },
                 new Product { ProductId = 15, Barcode = "8938501000158", ProductName = "Nước ép táo không đường", Price = 28000m, StockQuantity = 33, CategoryId = 5 }
+            );
+
+            modelBuilder.Entity<Customer>().HasData(
+                new Customer { CustomerId = 1, CustomerName = "Nguyễn Văn A", PhoneNumber = "0901122334", MembershipRank = "Vàng", RewardPoints = 150 },
+                new Customer { CustomerId = 2, CustomerName = "Trần Thị B", PhoneNumber = "0918877665", MembershipRank = "Bạc", RewardPoints = 50 },
+                new Customer { CustomerId = 3, CustomerName = "Lê Văn C", PhoneNumber = "0983344556", MembershipRank = "Chuẩn", RewardPoints = 10 }
             );
         }
     }

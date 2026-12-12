@@ -75,6 +75,66 @@ namespace MiniSupermarket.API.Migrations
                         });
                 });
 
+            modelBuilder.Entity("MiniSupermarket.API.Models.Customer", b =>
+                {
+                    b.Property<int>("CustomerId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("CustomerId"));
+
+                    b.Property<string>("Address")
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<string>("CustomerName")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<string>("MembershipRank")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.Property<string>("PhoneNumber")
+                        .IsRequired()
+                        .HasColumnType("varchar(15)");
+
+                    b.Property<int>("RewardPoints")
+                        .HasColumnType("int");
+
+                    b.HasKey("CustomerId");
+
+                    b.ToTable("Customers");
+
+                    b.HasData(
+                        new
+                        {
+                            CustomerId = 1,
+                            CustomerName = "Nguyễn Văn A",
+                            MembershipRank = "Vàng",
+                            PhoneNumber = "0901122334",
+                            RewardPoints = 150
+                        },
+                        new
+                        {
+                            CustomerId = 2,
+                            CustomerName = "Trần Thị B",
+                            MembershipRank = "Bạc",
+                            PhoneNumber = "0918877665",
+                            RewardPoints = 50
+                        },
+                        new
+                        {
+                            CustomerId = 3,
+                            CustomerName = "Lê Văn C",
+                            MembershipRank = "Chuẩn",
+                            PhoneNumber = "0983344556",
+                            RewardPoints = 10
+                        });
+                });
+
             modelBuilder.Entity("MiniSupermarket.API.Models.Product", b =>
                 {
                     b.Property<int>("ProductId")
