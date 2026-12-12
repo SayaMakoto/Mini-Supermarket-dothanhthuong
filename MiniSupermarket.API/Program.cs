@@ -3,10 +3,39 @@ using MiniSupermarket.API.Data;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Thêm Controllers và dịch vụ Swagger Gen
+// Cấu hình dịch vụ xác thực JWT Bearer
+var jwtSecret = builder.Configuration["JwtSettings:Secret"] ?? "SupermarketSecretKeyDoAnMonHoc2026SecureString!!";
+builder.Services.AddAuthentication(options => {
+    options.DefaultAuthenticateScheme = JwtBearerDefaults.AuthenticationScheme;
+    options.DefaultChallengeScheme = JwtBearerDefaults.AuthenticationScheme;
+})
+.AddJwtBearer(options => {
+    options.TokenValidationParameters = new TokenValidationParameters
+    {
+        ValidateIssuerSigningKey = true,
+        IssuerSigningKey = new SymmetricSecurityKey(Encoding.ASCII.GetBytes(jwtSecret)),
+        ValidateIssuer = false,
+        ValidateAudience = false
+    };
+});
+
 builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
-builder.Services.AddSwaggerGen(); // Bắt buộc phải có dòng này
+builder.Services.AddSwaggerGen(options =>
+{
+    options.AddSecurityDefinition("Bearer", new OpenApiSecurityScheme
+    {
+        Type = SecuritySchemeType.Http,
+        Scheme = "bearer",
+        BearerFormat = "JWT",
+        Description = "Nhập JWT Bearer token để gọi các API cần đăng nhập."
+    });
+
+    options.AddSecurityRequirement(document => new OpenApiSecurityRequirement
+    {
+        [new OpenApiSecuritySchemeReference("Bearer", document)] = []
+    });
+});
 
 // Lấy chuỗi kết nối từ appsettings.json
 var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
@@ -17,14 +46,17 @@ builder.Services.AddDbContext<SupermarketDbContext>(options =>
 
 var app = builder.Build();
 
-// Cấu hình sử dụng Swagger ở môi trường phát triển
 if (app.Environment.IsDevelopment())
 {
     app.UseSwagger();
-    app.UseSwaggerUI(); // Bắt buộc phải có dòng này để bật giao diện web
+    app.UseSwaggerUI();
 }
 
 app.UseHttpsRedirection();
+
+// Bắt buộc gọi UseAuthentication() TRƯỚC UseAuthorization()
+app.UseAuthentication();
 app.UseAuthorization();
+
 app.MapControllers();
 app.Run();
