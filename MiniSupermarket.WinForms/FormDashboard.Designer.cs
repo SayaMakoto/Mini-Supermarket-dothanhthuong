@@ -20,6 +20,7 @@ namespace MiniSupermarket.WinForms
             lblBrand = new Label();
             btnCategories = new Button();
             btnCustomers = new Button();
+            btnProducts = new Button();
             accountPanel = new Panel();
             lblAccountCaption = new Label();
             lblAccount = new Label();
@@ -32,6 +33,7 @@ namespace MiniSupermarket.WinForms
             // sidebarPanel
             // 
             sidebarPanel.Controls.Add(btnCustomers);
+            sidebarPanel.Controls.Add(btnProducts);
             sidebarPanel.Controls.Add(btnCategories);
             sidebarPanel.Controls.Add(lblBrand);
             sidebarPanel.Controls.Add(accountPanel);
@@ -72,6 +74,17 @@ namespace MiniSupermarket.WinForms
             btnCustomers.Text = "Quản lý Khách hàng";
             btnCustomers.UseVisualStyleBackColor = true;
             btnCustomers.Click += btnCustomers_Click;
+            // 
+            // btnProducts
+            // 
+            btnProducts.Dock = DockStyle.Top;
+            btnProducts.Location = new Point(0, 144);
+            btnProducts.Name = "btnProducts";
+            btnProducts.Size = new Size(220, 42);
+            btnProducts.TabIndex = 3;
+            btnProducts.Text = "Quản lý Sản phẩm";
+            btnProducts.UseVisualStyleBackColor = true;
+            btnProducts.Click += btnProducts_Click;
             // 
             // accountPanel
             // 
@@ -144,6 +157,7 @@ namespace MiniSupermarket.WinForms
         private Label lblBrand;
         private Button btnCategories;
         private Button btnCustomers;
+        private Button btnProducts;
         private Panel accountPanel;
         private Label lblAccountCaption;
         private Label lblAccount;

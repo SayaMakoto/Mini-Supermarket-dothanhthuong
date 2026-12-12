@@ -3,6 +3,8 @@ using Microsoft.EntityFrameworkCore;
 using MiniSupermarket.API.Data;
 using MiniSupermarket.API.Models;
 
+using Microsoft.AspNetCore.Authorization;
+
 namespace MiniSupermarket.API.Controllers
 {
     [Route("api/[controller]")]
