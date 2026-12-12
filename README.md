@@ -1,11 +1,12 @@
 # Hệ thống quản lý siêu thị mini
 
-Ứng dụng quản lý danh mục và khách hàng theo mô hình Client–Server, gồm Web API và WinForms. Backend dùng JWT để xác thực người dùng và phân quyền theo vai trò Admin/Cashier.
+Ứng dụng quản lý siêu thị mini theo mô hình Client–Server, gồm ASP.NET Core Web API và WinForms. Backend dùng SQL Server với EF Core Code-First để lưu danh mục, sản phẩm và khách hàng; JWT xác thực người dùng và phân quyền Admin/Cashier.
 
 ## Công nghệ
 
 - C#, .NET 10
-- ASP.NET Core Web API, In-Memory data, LINQ
+- ASP.NET Core Web API, Entity Framework Core, LINQ, SQL Server
+- EF Core Code-First, Migrations và Data Seeding
 - Windows Forms, `HttpClient`, `System.Net.Http.Json`
 - JWT Bearer Authentication
 - Swagger UI (`Swashbuckle.AspNetCore`)
@@ -17,16 +18,22 @@ MiniSupermarket.API/
 ├── Controllers/
 │   ├── AuthController.cs                 # Đăng nhập, cấp JWT cho Admin/Cashier
 │   ├── CategoriesController.cs           # API CRUD danh mục và kiểm tra role
-│   └── CustomersController.cs            # API khách hàng, chỉ Admin được xóa
+│   ├── ProductsController.cs             # API CRUD sản phẩm, chỉ Admin được xóa
+│   └── CustomersController.cs            # API EF Core cho khách hàng, chỉ Admin được xóa
 ├── Models/
 │   ├── Category.cs
+│   ├── Product.cs
 │   └── Customer.cs                       # Model khách hàng và Data Annotations
-└── Program.cs                            # Cấu hình JWT, middleware, Swagger
+├── Data/
+│   └── SupermarketDbContext.cs            # DbSet và dữ liệu seed
+├── Migrations/                            # Lịch sử thay đổi schema EF Core
+└── Program.cs                            # SQL Server DI, JWT, middleware, Swagger
 
 MiniSupermarket.WinForms/
 ├── FormLogin.cs                          # Màn hình đăng nhập
 ├── FormDashboard.cs                      # Sidebar và vùng hiển thị form quản lý
 ├── FormCategoryManagement.cs             # CRUD và tìm kiếm danh mục
+├── FormProductManagement.cs              # CRUD và tìm kiếm sản phẩm
 ├── FormCustomerManagement.cs             # CRUD và tìm kiếm khách hàng
 ├── SessionManager.cs                     # Lưu JWT, role và kết thúc phiên
 └── Program.cs                            # Khởi chạy FormLogin khi mở ứng dụng
@@ -41,12 +48,69 @@ MiniSupermarket.WinForms/
 | `admin` | `123456` | Admin |
 | `cashier` | `123456` | Cashier |
 
-Đăng nhập thành công trả về JWT và vai trò. `Program.cs` cấu hình JwtBearer để xác thực chữ ký token, sau đó gọi `UseAuthentication()` trước `UseAuthorization()`. Swagger có nút **Authorize** để nhập token và gửi Bearer header.
+Đăng nhập thành công trả về JWT và vai trò. Các tài khoản đăng nhập mẫu hiện được khai báo trong `AuthController`. `Program.cs` cấu hình JwtBearer để xác thực chữ ký token, sau đó gọi `UseAuthentication()` trước `UseAuthorization()`. Swagger có nút **Authorize** để nhập token và gửi Bearer header.
 
 - Các endpoint danh mục yêu cầu đăng nhập. `staff-pos` cho phép Admin và Cashier; `admin-dashboard` chỉ cho phép Admin.
 - Các endpoint khách hàng cho phép Admin và Cashier; riêng `DELETE /api/customers/{id}` chỉ cho phép Admin.
+- Các endpoint sản phẩm cho phép Admin và Cashier; riêng `DELETE /api/products/{id}` chỉ cho phép Admin.
 - Cashier bị khóa nút Xóa khách hàng trên giao diện; quyền xóa cũng được kiểm tra ở Backend.
+- Cashier cũng bị khóa nút Xóa sản phẩm trên giao diện; Backend tiếp tục kiểm tra role Admin cho endpoint xóa.
 - `SessionManager` giữ JWT và vai trò trong phiên hiện tại. Các form quản lý đính kèm `Authorization: Bearer <token>` khi gọi API. Đăng xuất xóa thông tin phiên và token lưu trong client.
+
+## SQL Server và EF Core Code-First
+
+### Chuỗi kết nối
+
+Chuỗi kết nối mặc định được khai báo trong `MiniSupermarket.API/appsettings.json`:
+
+```json
+{
+  "ConnectionStrings": {
+    "DefaultConnection": "Server=localhost;Database=DoThanhThuongMiniSupermarketDb;Trusted_Connection=True;TrustServerCertificate=True;"
+  }
+}
+```
+
+`Program.cs` đọc chuỗi `DefaultConnection` và đăng ký `SupermarketDbContext` với SQL Server qua Dependency Injection. Nếu SQL Server của bạn dùng instance khác, hãy cập nhật `Server` cho phù hợp. `TrustServerCertificate=True` dùng cho môi trường phát triển cục bộ.
+
+### Code-First và migrations
+
+Entity Framework Core tạo schema SQL Server dựa trên các model và cấu hình trong `SupermarketDbContext`. Các migration hiện có tạo bảng `Categories`, `Products`, `Customers` và nạp dữ liệu mẫu. Model `Customer` ánh xạ các trường mã khách hàng, tên, số điện thoại, địa chỉ, điểm thưởng và hạng thành viên. Dữ liệu seed gồm ba khách hàng mẫu.
+
+Để tạo hoặc cập nhật database trong Visual Studio:
+
+1. Chọn `MiniSupermarket.API` làm **Startup Project**.
+2. Mở **Tools → NuGet Package Manager → Package Manager Console**.
+3. Chọn `MiniSupermarket.API` ở ô **Default project**.
+4. Với database mới hoặc đang thiếu migration, chạy:
+
+   ```powershell
+   Update-Database
+   ```
+
+5. Khi thay đổi model/schema trong tương lai, tạo migration rồi áp dụng:
+
+   ```powershell
+   Add-Migration <TenMigration>
+   Update-Database
+   ```
+
+Không cần chạy lại `Add-Migration AddCustomersTable` nếu migration này đã tồn tại trong thư mục `Migrations`. Sau khi cập nhật, trong SSMS hãy Refresh thư mục **Tables** của database `DoThanhThuongMiniSupermarketDb`; bảng sẽ có tên `dbo.Customers`.
+
+### Phân hệ Customers
+
+`CustomersController` dùng `SupermarketDbContext` và các thao tác EF Core bất đồng bộ để lưu trực tiếp vào SQL Server, không còn lưu danh sách khách hàng trên RAM. Các endpoint gồm:
+
+| Phương thức | Endpoint | Chức năng |
+| --- | --- | --- |
+| GET | `/api/customers` | Lấy danh sách khách hàng |
+| GET | `/api/customers/{id}` | Lấy khách hàng theo mã |
+| GET | `/api/customers/search?keyword=...` | Tìm theo tên hoặc số điện thoại |
+| POST | `/api/customers` | Thêm khách hàng; từ chối số điện thoại trùng |
+| PUT | `/api/customers/{id}` | Cập nhật thông tin, điểm và hạng thành viên |
+| DELETE | `/api/customers/{id}` | Xóa khách hàng, chỉ Admin |
+
+Các API khách hàng cần JWT của Admin hoặc Cashier; quyền xóa được giới hạn ở cả giao diện WinForms và Backend. Có thể kiểm tra các endpoint trên Swagger UI sau khi chạy `Update-Database` và đăng nhập lấy token.
 
 ## Chạy ứng dụng
 
@@ -54,9 +118,9 @@ MiniSupermarket.WinForms/
 2. Chọn **Solution Properties → Startup Project → Multiple startup projects**.
 3. Đặt `MiniSupermarket.API` và `MiniSupermarket.WinForms` thành **Start**.
 4. Nhấn **F5**. API chạy ở `https://localhost:7077`; WinForms mở `FormLogin` đầu tiên.
-5. Đăng nhập bằng một trong các tài khoản mẫu ở trên để mở dashboard. Sidebar cho phép chuyển giữa **Quản lý Danh mục** và **Quản lý Khách hàng**. Chọn **Đăng xuất** để quay lại màn hình đăng nhập.
+5. Đăng nhập bằng một trong các tài khoản mẫu ở trên để mở dashboard. Sidebar cho phép chuyển giữa **Quản lý Danh mục**, **Quản lý Sản phẩm** và **Quản lý Khách hàng**. Chọn **Đăng xuất** để quay lại màn hình đăng nhập.
 
-Địa chỉ API hiện được dùng trong WinForms là `https://localhost:7077/api/`. Nếu thay cổng HTTPS trong `MiniSupermarket.API/Properties/launchSettings.json`, hãy cập nhật `BaseAddress` trong `SessionManager.cs`, `FormCategoryManagement.cs` và `FormCustomerManagement.cs` cho khớp.
+Địa chỉ API hiện được dùng trong WinForms là `https://localhost:7077/api/`. Nếu thay cổng HTTPS trong `MiniSupermarket.API/Properties/launchSettings.json`, hãy cập nhật `BaseAddress` trong các form quản lý và `SessionManager.cs` cho khớp.
 
 ## Kiểm chứng trên Swagger UI
 
