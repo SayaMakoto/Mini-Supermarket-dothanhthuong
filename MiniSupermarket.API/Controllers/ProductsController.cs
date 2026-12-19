@@ -8,7 +8,7 @@ namespace MiniSupermarket.API.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    [Authorize(Roles = "Admin,Cashier")]
+    [Authorize(Roles = "Admin,Cashier,Warehouse")]
     public class ProductsController : ControllerBase
     {
         private readonly SupermarketDbContext _context;
@@ -93,6 +93,7 @@ namespace MiniSupermarket.API.Controllers
 
         // POST: api/products
         [HttpPost]
+        [Authorize(Roles = "Admin,Warehouse")]
         public async Task<IActionResult> Create([FromBody] Product newProduct)
         {
             newProduct.Barcode = newProduct.Barcode.Trim();
@@ -114,6 +115,7 @@ namespace MiniSupermarket.API.Controllers
 
         // PUT: api/products/5
         [HttpPut("{id:int}")]
+        [Authorize(Roles = "Admin,Warehouse")]
         public async Task<IActionResult> Update(int id, [FromBody] Product updateProduct)
         {
             var product = await _context.Products.FindAsync(id);

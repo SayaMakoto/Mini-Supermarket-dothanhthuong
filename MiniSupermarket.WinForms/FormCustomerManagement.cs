@@ -25,6 +25,7 @@ namespace MiniSupermarket.WinForms
         public FormCustomerManagement()
         {
             InitializeComponent();
+            ManagementFormStyle.Apply(this);
         }
 
         private async void FormCustomerManagement_Load(object sender, EventArgs e)
@@ -261,6 +262,8 @@ namespace MiniSupermarket.WinForms
             if (cboMembershipRank.Items.Count > 0)
                 cboMembershipRank.SelectedIndex = 0;
         }
+
+        private void btnClear_Click(object? sender, EventArgs e) => ClearInputs();
 
         private static void ShowRequestError(Exception ex)
         {

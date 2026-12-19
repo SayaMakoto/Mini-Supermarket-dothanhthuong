@@ -8,13 +8,16 @@ namespace MiniSupermarket.WinForms
         public FormProductManagement()
         {
             InitializeComponent();
+            ManagementFormStyle.Apply(this);
             Text = $"Quản lý Sản phẩm - Quyền hiện tại: {SessionManager.CurrentRole}";
-            _txtStock.Text = "0";
+            _nudStock.Value = 0;
         }
 
         private async void FormProductManagement_Load(object? sender, EventArgs e)
         {
+            bool canManage = SessionManager.CurrentRole is "Admin" or "Warehouse";
             _btnDelete.Enabled = SessionManager.CurrentRole == "Admin";
+            _btnAdd.Enabled = _btnUpdate.Enabled = canManage;
             await LoadCategoriesAsync();
             await LoadProductsAsync();
         }
@@ -33,8 +36,8 @@ namespace MiniSupermarket.WinForms
             _txtId.Text = product.ProductId.ToString();
             _txtBarcode.Text = product.Barcode;
             _txtName.Text = product.ProductName;
-            _txtPrice.Text = product.Price.ToString("0.##");
-            _txtStock.Text = product.StockQuantity.ToString();
+            _nudPrice.Value = Math.Min(_nudPrice.Maximum, product.Price);
+            _nudStock.Value = Math.Min(_nudStock.Maximum, product.StockQuantity);
             _cboCategory.SelectedValue = product.CategoryId;
         }
 
@@ -53,9 +56,14 @@ namespace MiniSupermarket.WinForms
             {
                 using var client = GetAuthenticatedClient();
                 var categories = await client.GetFromJsonAsync<List<CategoryDto>>("categories") ?? [];
-                _cboCategory.DataSource = categories;
+                _cboCategory.DataSource = categories.ToList();
                 _cboCategory.DisplayMember = nameof(CategoryDto.CategoryName);
                 _cboCategory.ValueMember = nameof(CategoryDto.CategoryId);
+                var filters = new List<CategoryDto> { new() { CategoryId = 0, CategoryName = "Tất cả danh mục" } };
+                filters.AddRange(categories);
+                _cboFilterCategory.DataSource = filters;
+                _cboFilterCategory.DisplayMember = nameof(CategoryDto.CategoryName);
+                _cboFilterCategory.ValueMember = nameof(CategoryDto.CategoryId);
                 if (_cboCategory.Items.Count > 0)
                     _cboCategory.SelectedIndex = 0;
             }
@@ -71,6 +79,7 @@ namespace MiniSupermarket.WinForms
             {
                 using var client = GetAuthenticatedClient();
                 var products = await client.GetFromJsonAsync<List<ProductDto>>("products") ?? [];
+                products = ApplyCategoryFilter(products);
                 _grid.DataSource = products;
                 ConfigureGrid();
             }
@@ -94,6 +103,7 @@ namespace MiniSupermarket.WinForms
                 using var client = GetAuthenticatedClient();
                 var products = await client.GetFromJsonAsync<List<ProductDto>>(
                     $"products/search?keyword={Uri.EscapeDataString(keyword)}") ?? [];
+                products = ApplyCategoryFilter(products);
                 _grid.DataSource = products;
                 ConfigureGrid();
             }
@@ -101,6 +111,18 @@ namespace MiniSupermarket.WinForms
             {
                 ShowError("Tìm kiếm sản phẩm thất bại", ex);
             }
+        }
+
+        private async void cboFilterCategory_SelectedIndexChanged(object? sender, EventArgs e)
+        {
+            if (IsHandleCreated && _cboFilterCategory.SelectedValue is int) await SearchProductsAsync();
+        }
+
+        private List<ProductDto> ApplyCategoryFilter(List<ProductDto> products)
+        {
+            return _cboFilterCategory.SelectedValue is int categoryId && categoryId > 0
+                ? products.Where(product => product.CategoryId == categoryId).ToList()
+                : products;
         }
 
         private async Task CreateProductAsync()
@@ -189,16 +211,13 @@ namespace MiniSupermarket.WinForms
                 MessageBox.Show("Mã vạch và tên sản phẩm không được để trống.", "Dữ liệu chưa hợp lệ");
                 return false;
             }
-            if (!decimal.TryParse(_txtPrice.Text, out var price) || price <= 0)
+            var price = _nudPrice.Value;
+            if (price <= 0)
             {
                 MessageBox.Show("Giá bán phải là số lớn hơn 0.", "Dữ liệu chưa hợp lệ");
                 return false;
             }
-            if (!int.TryParse(_txtStock.Text, out var stock) || stock < 0)
-            {
-                MessageBox.Show("Số lượng tồn kho phải là số nguyên không âm.", "Dữ liệu chưa hợp lệ");
-                return false;
-            }
+            var stock = (int)_nudStock.Value;
             if (_cboCategory.SelectedValue is not int categoryId)
             {
                 MessageBox.Show("Vui lòng chọn danh mục sản phẩm.", "Dữ liệu chưa hợp lệ");
@@ -241,8 +260,8 @@ namespace MiniSupermarket.WinForms
             _txtId.Clear();
             _txtBarcode.Clear();
             _txtName.Clear();
-            _txtPrice.Clear();
-            _txtStock.Text = "0";
+            _nudPrice.Value = 0;
+            _nudStock.Value = 0;
             if (_cboCategory.Items.Count > 0) _cboCategory.SelectedIndex = 0;
         }
 
