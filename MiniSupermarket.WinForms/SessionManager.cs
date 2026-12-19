@@ -9,14 +9,16 @@ namespace MiniSupermarket.WinForms
     {
         // Lưu trữ JWT Token nhận từ Server sau khi đăng nhập thành công
         public static string JwtToken { get; set; } = string.Empty;
-        // Lưu trữ vai trò người dùng (Admin / Cashier) để phân quyền giao diện
+        // Lưu trữ vai trò người dùng (Admin / Cashier / Warehouse) để phân quyền giao diện
         public static string CurrentRole { get; set; } = string.Empty;
+        public static string CurrentUsername { get; set; } = string.Empty;
 
         // Xóa thông tin phiên làm việc khi người dùng đăng xuất
         public static void Clear()
         {
             JwtToken = string.Empty;
             CurrentRole = string.Empty;
+            CurrentUsername = string.Empty;
             ApiClientService.ClearAuthentication();
         }
     }
@@ -47,6 +49,9 @@ namespace MiniSupermarket.WinForms
                 using var doc = JsonDocument.Parse(jsonString);
                 SessionManager.JwtToken = doc.RootElement.GetProperty("token").GetString() ?? string.Empty;
                 SessionManager.CurrentRole = doc.RootElement.GetProperty("role").GetString() ?? string.Empty;
+                SessionManager.CurrentUsername = doc.RootElement.TryGetProperty("username", out var usernameElement)
+                    ? usernameElement.GetString() ?? string.Empty
+                    : string.Empty;
                 return true;
             }
             return false;

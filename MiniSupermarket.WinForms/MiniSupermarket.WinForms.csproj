@@ -16,6 +16,15 @@
     <Compile Update="FormProductManagement.Designer.cs">
       <DependentUpon>FormProductManagement.cs</DependentUpon>
     </Compile>
+    <Compile Update="FormUserManagement.Designer.cs">
+      <DependentUpon>FormUserManagement.cs</DependentUpon>
+    </Compile>
+    <Compile Update="FormOrderManagement.Designer.cs">
+      <DependentUpon>FormOrderManagement.cs</DependentUpon>
+    </Compile>
+    <Compile Update="FormOrderDetailManagement.Designer.cs">
+      <DependentUpon>FormOrderDetailManagement.cs</DependentUpon>
+    </Compile>
   </ItemGroup>
 
 </Project>

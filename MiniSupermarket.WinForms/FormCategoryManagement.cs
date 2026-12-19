@@ -25,6 +25,7 @@ namespace MiniSupermarket.WinForms
         public FormCategoryManagement()
         {
             InitializeComponent();
+            ManagementFormStyle.Apply(this);
         }
 
         // Sự kiện Form vừa bật lên: Tự động tải dữ liệu từ API lên bảng
@@ -183,6 +184,8 @@ namespace MiniSupermarket.WinForms
             txtCategoryName.Text = "";
             txtDescription.Text = "";
         }
+
+        private void btnClear_Click(object sender, EventArgs e) => ClearInputs();
 
     }
 

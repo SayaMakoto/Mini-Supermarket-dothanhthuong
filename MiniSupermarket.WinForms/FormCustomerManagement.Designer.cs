@@ -42,6 +42,13 @@
             btnAdd = new Button();
             btnUpdate = new Button();
             btnDelete = new Button();
+            lblCustomerId = new Label();
+            lblCustomerName = new Label();
+            lblPhoneNumber = new Label();
+            lblAddress = new Label();
+            lblRewardPoints = new Label();
+            lblMembershipRank = new Label();
+            btnClear = new Button();
             ((System.ComponentModel.ISupportInitialize)dataGridView1).BeginInit();
             SuspendLayout();
             // 
@@ -49,7 +56,7 @@
             // 
             dataGridView1.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             dataGridView1.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
-            dataGridView1.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCells;
+            dataGridView1.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.None;
             dataGridView1.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dataGridViewCellStyle1.Alignment = DataGridViewContentAlignment.MiddleLeft;
             dataGridViewCellStyle1.BackColor = SystemColors.Window;
@@ -59,60 +66,73 @@
             dataGridViewCellStyle1.SelectionForeColor = SystemColors.HighlightText;
             dataGridViewCellStyle1.WrapMode = DataGridViewTriState.True;
             dataGridView1.DefaultCellStyle = dataGridViewCellStyle1;
-            dataGridView1.Location = new Point(281, 110);
+            dataGridView1.Location = new Point(300, 58);
             dataGridView1.Name = "dataGridView1";
             dataGridView1.RowHeadersWidth = 51;
-            dataGridView1.Size = new Size(507, 328);
+            dataGridView1.Size = new Size(668, 495);
+            dataGridView1.AllowUserToAddRows = false;
+            dataGridView1.AllowUserToDeleteRows = false;
+            dataGridView1.MultiSelect = false;
+            dataGridView1.ReadOnly = true;
+            dataGridView1.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             dataGridView1.TabIndex = 0;
             dataGridView1.CellClick += dataGridView1_CellClick;
             dataGridView1.CellContentClick += dataGridView1_CellContentClick;
             // 
             // txtCustomerId
             // 
-            txtCustomerId.Location = new Point(12, 60);
+            lblCustomerId.AutoSize = true; lblCustomerId.Location = new Point(12, 58); lblCustomerId.Text = "Mã khách hàng";
+            txtCustomerId.Location = new Point(12, 81);
+            txtCustomerId.ReadOnly = true;
+            txtCustomerId.ReadOnly = true;
             txtCustomerId.Name = "txtCustomerId";
             txtCustomerId.PlaceholderText = "Nhập mã khách hàng";
-            txtCustomerId.Size = new Size(246, 27);
+            txtCustomerId.Size = new Size(260, 27);
             txtCustomerId.TabIndex = 1;
             // 
             // txtCustomerName
             // 
-            txtCustomerName.Location = new Point(12, 110);
+            lblCustomerName.AutoSize = true; lblCustomerName.Location = new Point(12, 120); lblCustomerName.Text = "Tên khách hàng";
+            txtCustomerName.Location = new Point(12, 143);
             txtCustomerName.Name = "txtCustomerName";
             txtCustomerName.PlaceholderText = "Nhập tên khách hàng";
-            txtCustomerName.Size = new Size(246, 27);
+            txtCustomerName.Size = new Size(260, 27);
             txtCustomerName.TabIndex = 2;
             // 
             // txtPhoneNumber
             // 
-            txtPhoneNumber.Location = new Point(12, 162);
+            lblPhoneNumber.AutoSize = true; lblPhoneNumber.Location = new Point(12, 182); lblPhoneNumber.Text = "Số điện thoại";
+            txtPhoneNumber.Location = new Point(12, 205);
             txtPhoneNumber.Name = "txtPhoneNumber";
             txtPhoneNumber.PlaceholderText = "Nhập số điện thoại";
-            txtPhoneNumber.Size = new Size(246, 27);
+            txtPhoneNumber.Size = new Size(260, 27);
             txtPhoneNumber.TabIndex = 3;
             // 
             // txtAddress
             // 
-            txtAddress.Location = new Point(12, 211);
+            lblAddress.AutoSize = true; lblAddress.Location = new Point(12, 244); lblAddress.Text = "Địa chỉ";
+            txtAddress.Location = new Point(12, 267);
             txtAddress.Name = "txtAddress";
             txtAddress.PlaceholderText = "Nhập địa chỉ";
-            txtAddress.Size = new Size(246, 27);
+            txtAddress.Size = new Size(260, 27);
             txtAddress.TabIndex = 4;
             // 
             // txtRewardPoints
             // 
-            txtRewardPoints.Location = new Point(12, 267);
+            lblRewardPoints.AutoSize = true; lblRewardPoints.Location = new Point(12, 306); lblRewardPoints.Text = "Điểm thưởng";
+            txtRewardPoints.Location = new Point(12, 329);
             txtRewardPoints.Name = "txtRewardPoints";
             txtRewardPoints.PlaceholderText = "Nhập điểm thưởng";
-            txtRewardPoints.Size = new Size(246, 27);
+            txtRewardPoints.Size = new Size(260, 27);
             txtRewardPoints.TabIndex = 5;
             // 
             // txtKeyword
             // 
-            txtKeyword.Location = new Point(281, 12);
+            txtKeyword.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            txtKeyword.Location = new Point(300, 14);
             txtKeyword.Name = "txtKeyword";
             txtKeyword.PlaceholderText = "Tìm kiếm theo tên...";
-            txtKeyword.Size = new Size(376, 27);
+            txtKeyword.Size = new Size(410, 27);
             txtKeyword.TabIndex = 6;
             // 
             // cboMembershipRank
@@ -120,16 +140,18 @@
             cboMembershipRank.DropDownStyle = ComboBoxStyle.DropDownList;
             cboMembershipRank.FormattingEnabled = true;
             cboMembershipRank.Items.AddRange(new object[] { "Chuẩn", "Bạc", "Vàng", "Bạch Kim" });
-            cboMembershipRank.Location = new Point(12, 321);
+            lblMembershipRank.AutoSize = true; lblMembershipRank.Location = new Point(12, 368); lblMembershipRank.Text = "Hạng thành viên";
+            cboMembershipRank.Location = new Point(12, 391);
             cboMembershipRank.Name = "cboMembershipRank";
-            cboMembershipRank.Size = new Size(246, 28);
+            cboMembershipRank.Size = new Size(260, 28);
             cboMembershipRank.TabIndex = 7;
             // 
             // btnSearch
             // 
-            btnSearch.Location = new Point(665, 12);
+            btnSearch.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            btnSearch.Location = new Point(718, 12);
             btnSearch.Name = "btnSearch";
-            btnSearch.Size = new Size(123, 27);
+            btnSearch.Size = new Size(100, 32);
             btnSearch.TabIndex = 8;
             btnSearch.Text = "Tìm kiếm";
             btnSearch.UseVisualStyleBackColor = true;
@@ -137,19 +159,20 @@
             // 
             // btnLoad
             // 
-            btnLoad.Location = new Point(317, 56);
+            btnLoad.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            btnLoad.Location = new Point(826, 12);
             btnLoad.Name = "btnLoad";
-            btnLoad.Size = new Size(94, 29);
+            btnLoad.Size = new Size(88, 32);
             btnLoad.TabIndex = 9;
-            btnLoad.Text = "Load";
+            btnLoad.Text = "Tải lại";
             btnLoad.UseVisualStyleBackColor = true;
             btnLoad.Click += btnLoad_Click;
             // 
             // btnAdd
             // 
-            btnAdd.Location = new Point(430, 56);
+            btnAdd.Location = new Point(12, 438);
             btnAdd.Name = "btnAdd";
-            btnAdd.Size = new Size(94, 29);
+            btnAdd.Size = new Size(78, 32);
             btnAdd.TabIndex = 10;
             btnAdd.Text = "Thêm";
             btnAdd.UseVisualStyleBackColor = true;
@@ -157,9 +180,10 @@
             // 
             // btnUpdate
             // 
-            btnUpdate.Location = new Point(547, 58);
+            btnUpdate.Location = new Point(96, 438);
             btnUpdate.Name = "btnUpdate";
-            btnUpdate.Size = new Size(94, 29);
+            btnUpdate.Size = new Size(94, 32);
+            btnUpdate.Text = "Cập nhật";
             btnUpdate.TabIndex = 11;
             btnUpdate.Text = "Sửa";
             btnUpdate.UseVisualStyleBackColor = true;
@@ -167,19 +191,24 @@
             // 
             // btnDelete
             // 
-            btnDelete.Location = new Point(665, 56);
+            btnDelete.Location = new Point(198, 438);
             btnDelete.Name = "btnDelete";
-            btnDelete.Size = new Size(94, 29);
+            btnDelete.Size = new Size(75, 32);
             btnDelete.TabIndex = 12;
             btnDelete.Text = "Xóa";
             btnDelete.UseVisualStyleBackColor = true;
             btnDelete.Click += btnDelete_Click;
+            btnClear.Location = new Point(12, 478); btnClear.Name = "btnClear"; btnClear.Size = new Size(100, 32);
+            btnClear.Text = "Xóa trắng"; btnClear.UseVisualStyleBackColor = true; btnClear.Click += btnClear_Click;
             // 
             // FormCustomerManagement
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(800, 450);
+            ClientSize = new Size(980, 565);
+            MinimumSize = new Size(950, 520);
+            Controls.Add(lblMembershipRank); Controls.Add(lblRewardPoints); Controls.Add(lblAddress);
+            Controls.Add(lblPhoneNumber); Controls.Add(lblCustomerName); Controls.Add(lblCustomerId); Controls.Add(btnClear);
             Controls.Add(btnDelete);
             Controls.Add(btnUpdate);
             Controls.Add(btnAdd);
@@ -194,7 +223,7 @@
             Controls.Add(txtCustomerId);
             Controls.Add(dataGridView1);
             Name = "FormCustomerManagement";
-            Text = "FormCustomerManagement";
+            Text = "Quản lý Khách hàng";
             Load += FormCustomerManagement_Load;
             ((System.ComponentModel.ISupportInitialize)dataGridView1).EndInit();
             ResumeLayout(false);
@@ -216,5 +245,12 @@
         private Button btnAdd;
         private Button btnUpdate;
         private Button btnDelete;
+        private Button btnClear;
+        private Label lblCustomerId;
+        private Label lblCustomerName;
+        private Label lblPhoneNumber;
+        private Label lblAddress;
+        private Label lblRewardPoints;
+        private Label lblMembershipRank;
     }
 }

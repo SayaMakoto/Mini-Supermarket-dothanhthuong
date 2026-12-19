@@ -2,15 +2,10 @@ namespace MiniSupermarket.WinForms
 {
     partial class FormDashboard
     {
-        private System.ComponentModel.IContainer components = null;
-
+        private System.ComponentModel.IContainer components = null!;
         protected override void Dispose(bool disposing)
         {
-            if (disposing)
-            {
-                _activeChildForm?.Dispose();
-                components?.Dispose();
-            }
+            if (disposing) { _activeChildForm?.Dispose(); components?.Dispose(); }
             base.Dispose(disposing);
         }
 
@@ -18,150 +13,65 @@ namespace MiniSupermarket.WinForms
         {
             sidebarPanel = new Panel();
             lblBrand = new Label();
-            btnCategories = new Button();
-            btnCustomers = new Button();
-            btnProducts = new Button();
+            btnPOS = MakeNavButton("Bán hàng POS", btnPOS_Click);
+            btnCategories = MakeNavButton("Quản lý Danh mục", btnCategories_Click);
+            btnProducts = MakeNavButton("Quản lý Sản phẩm", btnProducts_Click);
+            btnCustomers = MakeNavButton("Quản lý Khách hàng", btnCustomers_Click);
+            btnReports = MakeNavButton("Báo cáo nhanh", btnReports_Click);
+            btnUsers = MakeNavButton("Quản lý Tài khoản", btnUsers_Click);
+            btnOrders = MakeNavButton("Quản lý Hóa đơn", btnOrders_Click);
+            btnOrderDetails = MakeNavButton("Chi tiết hóa đơn", btnOrderDetails_Click);
             accountPanel = new Panel();
-            lblAccountCaption = new Label();
-            lblAccount = new Label();
-            btnLogout = new Button();
-            contentPanel = new Panel();
-            sidebarPanel.SuspendLayout();
-            accountPanel.SuspendLayout();
-            SuspendLayout();
-            // 
-            // sidebarPanel
-            // 
-            sidebarPanel.Controls.Add(btnCustomers);
-            sidebarPanel.Controls.Add(btnProducts);
-            sidebarPanel.Controls.Add(btnCategories);
-            sidebarPanel.Controls.Add(lblBrand);
+            lblAccountCaption = new Label(); lblAccount = new Label();
+            btnLogout = new Button(); topPanel = new Panel(); lblPageTitle = new Label();
+            lblHeaderUser = new Label(); contentPanel = new Panel();
+            sidebarPanel.SuspendLayout(); accountPanel.SuspendLayout(); topPanel.SuspendLayout(); SuspendLayout();
+
+            sidebarPanel.BackColor = Color.FromArgb(31, 58, 48); sidebarPanel.Dock = DockStyle.Left;
+            sidebarPanel.Name = "sidebarPanel"; sidebarPanel.Size = new Size(230, 700); sidebarPanel.Padding = new Padding(10);
+            lblBrand.Dock = DockStyle.Top; lblBrand.Height = 62; lblBrand.Text = "NUTRI MART";
+            lblBrand.Font = new Font("Segoe UI", 15, FontStyle.Bold); lblBrand.ForeColor = Color.White;
+            lblBrand.TextAlign = ContentAlignment.MiddleLeft; lblBrand.Padding = new Padding(8, 0, 0, 0);
+            sidebarPanel.Controls.Add(btnOrderDetails); sidebarPanel.Controls.Add(btnOrders); sidebarPanel.Controls.Add(btnUsers);
+            sidebarPanel.Controls.Add(btnReports); sidebarPanel.Controls.Add(btnCustomers); sidebarPanel.Controls.Add(btnProducts);
+            sidebarPanel.Controls.Add(btnCategories); sidebarPanel.Controls.Add(btnPOS); sidebarPanel.Controls.Add(lblBrand);
+            accountPanel.Dock = DockStyle.Bottom; accountPanel.Height = 104; accountPanel.Padding = new Padding(8);
+            accountPanel.BackColor = Color.FromArgb(25, 48, 40);
+            lblAccountCaption.Text = "ĐANG ĐĂNG NHẬP"; lblAccountCaption.ForeColor = Color.FromArgb(185, 207, 195);
+            lblAccountCaption.Font = new Font("Segoe UI", 8, FontStyle.Bold); lblAccountCaption.Location = new Point(8, 7); lblAccountCaption.AutoSize = true;
+            lblAccount.Text = ""; lblAccount.ForeColor = Color.White; lblAccount.Location = new Point(8, 28); lblAccount.Size = new Size(190, 24); lblAccount.AutoEllipsis = true;
+            btnLogout.Text = "Đăng xuất"; btnLogout.Location = new Point(8, 58); btnLogout.Size = new Size(190, 32);
+            btnLogout.FlatStyle = FlatStyle.Flat; btnLogout.FlatAppearance.BorderColor = Color.FromArgb(185, 207, 195);
+            btnLogout.ForeColor = Color.White; btnLogout.BackColor = Color.FromArgb(42, 73, 61); btnLogout.Click += btnLogout_Click;
+            accountPanel.Controls.Add(btnLogout); accountPanel.Controls.Add(lblAccount); accountPanel.Controls.Add(lblAccountCaption);
             sidebarPanel.Controls.Add(accountPanel);
-            sidebarPanel.Dock = DockStyle.Left;
-            sidebarPanel.Location = new Point(0, 0);
-            sidebarPanel.Name = "sidebarPanel";
-            sidebarPanel.Size = new Size(235, 620);
-            sidebarPanel.TabIndex = 0;
-            // 
-            // lblBrand
-            // 
-            lblBrand.Dock = DockStyle.Top;
-            lblBrand.Location = new Point(0, 0);
-            lblBrand.Name = "lblBrand";
-            lblBrand.Padding = new Padding(12, 12, 0, 0);
-            lblBrand.Size = new Size(220, 60);
-            lblBrand.TabIndex = 0;
-            lblBrand.Text = "MINI MARKET";
-            // 
-            // btnCategories
-            // 
-            btnCategories.Dock = DockStyle.Top;
-            btnCategories.Location = new Point(0, 60);
-            btnCategories.Name = "btnCategories";
-            btnCategories.Size = new Size(220, 42);
-            btnCategories.TabIndex = 1;
-            btnCategories.Text = "Quản lý Danh mục";
-            btnCategories.UseVisualStyleBackColor = true;
-            btnCategories.Click += btnCategories_Click;
-            // 
-            // btnCustomers
-            // 
-            btnCustomers.Dock = DockStyle.Top;
-            btnCustomers.Location = new Point(0, 102);
-            btnCustomers.Name = "btnCustomers";
-            btnCustomers.Size = new Size(220, 42);
-            btnCustomers.TabIndex = 2;
-            btnCustomers.Text = "Quản lý Khách hàng";
-            btnCustomers.UseVisualStyleBackColor = true;
-            btnCustomers.Click += btnCustomers_Click;
-            // 
-            // btnProducts
-            // 
-            btnProducts.Dock = DockStyle.Top;
-            btnProducts.Location = new Point(0, 144);
-            btnProducts.Name = "btnProducts";
-            btnProducts.Size = new Size(220, 42);
-            btnProducts.TabIndex = 3;
-            btnProducts.Text = "Quản lý Sản phẩm";
-            btnProducts.UseVisualStyleBackColor = true;
-            btnProducts.Click += btnProducts_Click;
-            // 
-            // accountPanel
-            // 
-            accountPanel.Controls.Add(btnLogout);
-            accountPanel.Controls.Add(lblAccount);
-            accountPanel.Controls.Add(lblAccountCaption);
-            accountPanel.Dock = DockStyle.Bottom;
-            accountPanel.Location = new Point(0, 504);
-            accountPanel.Name = "accountPanel";
-            accountPanel.Padding = new Padding(12, 8, 12, 10);
-            accountPanel.Size = new Size(220, 110);
-            accountPanel.TabIndex = 3;
-            // 
-            // lblAccountCaption
-            // 
-            lblAccountCaption.AutoSize = true;
-            lblAccountCaption.Location = new Point(12, 8);
-            lblAccountCaption.Name = "lblAccountCaption";
-            lblAccountCaption.Size = new Size(90, 20);
-            lblAccountCaption.TabIndex = 0;
-            lblAccountCaption.Text = "Đang đăng nhập";
-            // 
-            // lblAccount
-            // 
-            lblAccount.AutoEllipsis = true;
-            lblAccount.Location = new Point(12, 31);
-            lblAccount.Name = "lblAccount";
-            lblAccount.Size = new Size(196, 23);
-            lblAccount.TabIndex = 1;
-            lblAccount.Text = "Admin / Cashier";
-            // 
-            // btnLogout
-            // 
-            btnLogout.Location = new Point(12, 63);
-            btnLogout.Name = "btnLogout";
-            btnLogout.Size = new Size(196, 30);
-            btnLogout.TabIndex = 2;
-            btnLogout.Text = "Đăng xuất";
-            btnLogout.UseVisualStyleBackColor = true;
-            btnLogout.Click += btnLogout_Click;
-            // 
-            // contentPanel
-            // 
-            contentPanel.Dock = DockStyle.Fill;
-            contentPanel.Location = new Point(220, 0);
+
+            topPanel.Dock = DockStyle.Top; topPanel.Height = 62; topPanel.BackColor = Color.White; topPanel.Padding = new Padding(22, 0, 22, 0);
+            lblPageTitle.Dock = DockStyle.Left; lblPageTitle.Width = 500; lblPageTitle.Text = "Tổng quan";
+            lblPageTitle.Font = new Font("Segoe UI", 16, FontStyle.Bold); lblPageTitle.ForeColor = Color.FromArgb(34, 53, 45);
+            lblPageTitle.TextAlign = ContentAlignment.MiddleLeft;
+            lblHeaderUser.Dock = DockStyle.Right; lblHeaderUser.Width = 280; lblHeaderUser.TextAlign = ContentAlignment.MiddleRight;
+            lblHeaderUser.ForeColor = Color.FromArgb(75, 95, 85); lblHeaderUser.Font = new Font("Segoe UI", 9, FontStyle.Regular);
+            topPanel.Controls.Add(lblHeaderUser); topPanel.Controls.Add(lblPageTitle);
+            contentPanel.Dock = DockStyle.Fill; contentPanel.Padding = new Padding(14); contentPanel.BackColor = Color.FromArgb(244, 247, 245);
             contentPanel.Name = "contentPanel";
-            contentPanel.Padding = new Padding(8);
-            contentPanel.Size = new Size(980, 620);
-            contentPanel.TabIndex = 1;
-            // 
-            // FormDashboard
-            // 
-            AutoScaleDimensions = new SizeF(8F, 20F);
-            AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(1200, 620);
-            Controls.Add(contentPanel);
-            Controls.Add(sidebarPanel);
-            MinimumSize = new Size(1000, 600);
-            Name = "FormDashboard";
-            StartPosition = FormStartPosition.CenterScreen;
-            Text = "Mini Supermarket Dashboard";
-            Load += FormDashboard_Load;
-            sidebarPanel.ResumeLayout(false);
-            accountPanel.ResumeLayout(false);
-            accountPanel.PerformLayout();
-            ResumeLayout(false);
+            AutoScaleDimensions = new SizeF(8, 20); AutoScaleMode = AutoScaleMode.Font; ClientSize = new Size(1280, 720);
+            Controls.Add(contentPanel); Controls.Add(topPanel); Controls.Add(sidebarPanel); MinimumSize = new Size(1050, 620);
+            Name = "FormDashboard"; StartPosition = FormStartPosition.CenterScreen; Text = "Nutri Mart POS"; Load += FormDashboard_Load;
+            sidebarPanel.ResumeLayout(false); accountPanel.ResumeLayout(false); accountPanel.PerformLayout(); topPanel.ResumeLayout(false); ResumeLayout(false);
         }
 
-        private Panel sidebarPanel;
-        private Label lblBrand;
-        private Button btnCategories;
-        private Button btnCustomers;
-        private Button btnProducts;
-        private Panel accountPanel;
-        private Label lblAccountCaption;
-        private Label lblAccount;
-        private Button btnLogout;
-        private Panel contentPanel;
+        private static Button MakeNavButton(string text, EventHandler click)
+        {
+            var button = new Button { Text = text, Dock = DockStyle.Top, Height = 43, FlatStyle = FlatStyle.Flat,
+                ForeColor = Color.White, BackColor = Color.FromArgb(31, 58, 48), TextAlign = ContentAlignment.MiddleLeft,
+                Padding = new Padding(12, 0, 0, 0), Font = new Font("Segoe UI", 9, FontStyle.Regular), UseVisualStyleBackColor = false };
+            button.FlatAppearance.BorderSize = 0; button.FlatAppearance.MouseOverBackColor = Color.FromArgb(49, 91, 74); button.Click += click;
+            return button;
+        }
+
+        private Panel sidebarPanel = null!, accountPanel = null!, topPanel = null!, contentPanel = null!;
+        private Label lblBrand = null!, lblAccountCaption = null!, lblAccount = null!, lblPageTitle = null!, lblHeaderUser = null!;
+        private Button btnPOS = null!, btnCategories = null!, btnProducts = null!, btnCustomers = null!, btnReports = null!, btnUsers = null!, btnOrders = null!, btnOrderDetails = null!, btnLogout = null!;
     }
 }
