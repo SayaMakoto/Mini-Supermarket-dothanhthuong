@@ -14,16 +14,20 @@ namespace MiniSupermarket.WinForms
 
         public FormQuickReport()
         {
-            Text = "Báo cáo nhanh"; BackColor = Color.White; Padding = new Padding(18);
+            Text = "Báo cáo nhanh"; Padding = new Padding(18);
             _from.Value = DateTime.Today.AddDays(-6); _to.Value = DateTime.Today;
             var filter = new FlowLayoutPanel { Dock = DockStyle.Top, Height = 52, FlowDirection = FlowDirection.LeftToRight, WrapContents = false };
             filter.Controls.Add(new Label { Text = "Từ ngày", AutoSize = true, Padding = new Padding(0, 8, 4, 0) }); filter.Controls.Add(_from);
             filter.Controls.Add(new Label { Text = "Đến ngày", AutoSize = true, Padding = new Padding(12, 8, 4, 0) }); filter.Controls.Add(_to);
-            var refresh = new Button { Text = "Xem báo cáo", Width = 120, Height = 30 }; refresh.Click += async (_, _) => await LoadReportAsync(); filter.Controls.Add(refresh);
+            var refresh = new Button { Name = "btnSearch", Text = "Xem báo cáo", Width = 140, Height = 32 }; refresh.Click += async (_, _) => await LoadReportAsync(); filter.Controls.Add(refresh);
             var cards = new FlowLayoutPanel { Dock = DockStyle.Top, Height = 90, Padding = new Padding(4) };
             _orders.Margin = new Padding(18); _revenue.Margin = new Padding(18); _bestSeller.Margin = new Padding(18);
             cards.Controls.Add(_orders); cards.Controls.Add(_revenue); cards.Controls.Add(_bestSeller);
             Controls.Add(_grid); Controls.Add(cards); Controls.Add(filter);
+            ManagementFormStyle.Apply(this);
+            _orders.ForeColor = Color.FromArgb(39, 91, 63);
+            _revenue.ForeColor = Color.FromArgb(39, 91, 63);
+            _bestSeller.ForeColor = Color.FromArgb(43, 52, 45);
             Load += async (_, _) => await LoadReportAsync();
         }
 
@@ -48,6 +52,7 @@ namespace MiniSupermarket.WinForms
                 _bestSeller.Text = best == null ? "Bán chạy nhất: Chưa có dữ liệu" : $"Bán chạy nhất: {best.Name} ({best.Quantity})";
                 _grid.DataSource = filtered.Select(order => new { order.OrderId, order.OrderDate, order.Username, order.CustomerName, order.TotalAmount }).OrderByDescending(order => order.OrderDate).ToList();
                 if (_grid.Columns[nameof(ReportOrder.OrderDate)] is { } dateColumn) dateColumn.DefaultCellStyle.Format = "dd/MM/yyyy HH:mm";
+                if (_grid.Columns[nameof(ReportOrder.OrderDate)] is { } orderDateColumn) orderDateColumn.HeaderText = "Ngày lập";
                 if (_grid.Columns[nameof(ReportOrder.TotalAmount)] is { } totalColumn) { totalColumn.HeaderText = "Doanh thu"; totalColumn.DefaultCellStyle.Format = "N0"; }
                 if (_grid.Columns[nameof(ReportOrder.OrderId)] is { } idColumn) idColumn.HeaderText = "Hóa đơn";
                 if (_grid.Columns[nameof(ReportOrder.Username)] is { } userColumn) userColumn.HeaderText = "Thu ngân";

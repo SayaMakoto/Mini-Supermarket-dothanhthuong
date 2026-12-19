@@ -5,6 +5,8 @@ namespace MiniSupermarket.WinForms
         public FormLogin()
         {
             InitializeComponent();
+            ManagementFormStyle.Apply(this);
+            Text = "Nutri Mart | POS & Quản lý kho";
         }
 
         // Sự kiện khi người dùng bấm nút Đăng nhập

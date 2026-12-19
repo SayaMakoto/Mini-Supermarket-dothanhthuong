@@ -42,17 +42,17 @@ namespace MiniSupermarket.WinForms
             lblUnitPrice.AutoSize = true; lblUnitPrice.Location = new Point(12, 306); lblUnitPrice.Name = "lblUnitPrice"; lblUnitPrice.Text = "Đơn giá hiện tại"; txtUnitPrice.Location = new Point(12, 329); txtUnitPrice.Name = "txtUnitPrice"; txtUnitPrice.ReadOnly = true; txtUnitPrice.Size = new Size(260, 27);
             lblSubtotal.AutoSize = true; lblSubtotal.Location = new Point(12, 368); lblSubtotal.Name = "lblSubtotal"; lblSubtotal.Text = "Thành tiền"; txtSubtotal.Location = new Point(12, 391); txtSubtotal.Name = "txtSubtotal"; txtSubtotal.ReadOnly = true; txtSubtotal.Size = new Size(260, 27);
 
-            btnLoad.Anchor = AnchorStyles.Top | AnchorStyles.Right; btnLoad.Location = new Point(826, 12); btnLoad.Name = "btnLoad"; btnLoad.Size = new Size(88, 32); btnLoad.Text = "Tải lại"; btnLoad.Click += btnLoad_Click;
+            btnLoad.Anchor = AnchorStyles.Top | AnchorStyles.Left; btnLoad.Location = new Point(12, 478); btnLoad.Name = "btnLoad"; btnLoad.Size = new Size(88, 32); btnLoad.Text = "Tải lại"; btnLoad.Click += btnLoad_Click;
             btnAdd.Location = new Point(12, 438); btnAdd.Name = "btnAdd"; btnAdd.Size = new Size(78, 32); btnAdd.Text = "Thêm"; btnAdd.Click += btnAdd_Click;
             btnUpdate.Location = new Point(96, 438); btnUpdate.Name = "btnUpdate"; btnUpdate.Size = new Size(94, 32); btnUpdate.Text = "Cập nhật"; btnUpdate.Click += btnUpdate_Click;
             btnDelete.Location = new Point(198, 438); btnDelete.Name = "btnDelete"; btnDelete.Size = new Size(75, 32); btnDelete.Text = "Xóa"; btnDelete.Click += btnDelete_Click;
-            btnClear.Location = new Point(12, 478); btnClear.Name = "btnClear"; btnClear.Size = new Size(100, 32); btnClear.Text = "Xóa trắng"; btnClear.Click += btnClear_Click;
+            
 
             dgvDetails.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right; dgvDetails.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill; dgvDetails.Location = new Point(300, 58);
             dgvDetails.Name = "dgvDetails"; dgvDetails.ReadOnly = true; dgvDetails.AllowUserToAddRows = false; dgvDetails.AllowUserToDeleteRows = false; dgvDetails.MultiSelect = false; dgvDetails.SelectionMode = DataGridViewSelectionMode.FullRowSelect; dgvDetails.Size = new Size(668, 495); dgvDetails.CellClick += dgvDetails_CellClick;
 
             AutoScaleDimensions = new SizeF(8F, 20F); AutoScaleMode = AutoScaleMode.Font; ClientSize = new Size(980, 565);
-            Controls.Add(dgvDetails); Controls.Add(btnClear); Controls.Add(btnDelete); Controls.Add(btnUpdate); Controls.Add(btnAdd); Controls.Add(btnLoad);
+            Controls.Add(dgvDetails);  Controls.Add(btnDelete); Controls.Add(btnUpdate); Controls.Add(btnAdd); Controls.Add(btnLoad);
             Controls.Add(txtSubtotal); Controls.Add(lblSubtotal); Controls.Add(txtUnitPrice); Controls.Add(lblUnitPrice); Controls.Add(txtQuantity); Controls.Add(lblQuantity);
             Controls.Add(cboProduct); Controls.Add(lblProduct); Controls.Add(cboOrder); Controls.Add(lblOrder); Controls.Add(txtDetailId); Controls.Add(lblId);
             MinimumSize = new Size(950, 520); Name = "FormOrderDetailManagement"; Text = "Quản lý Chi tiết hóa đơn"; Load += FormOrderDetailManagement_Load;

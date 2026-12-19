@@ -8,7 +8,16 @@ namespace MiniSupermarket.WinForms
     {
         private readonly List<CartLine> _cart = [];
         private int? _customerId;
-        public FormPOS() { InitializeComponent(); ManagementFormStyle.Apply(this); }
+        public FormPOS()
+        {
+            InitializeComponent();
+            ManagementFormStyle.Apply(this);
+            btnAddBarcode.MinimumSize = Size.Empty;
+            btnAddBarcode.Margin = txtBarcode.Margin;
+            btnAddBarcode.Height = txtBarcode.Height;
+            lblTotal.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
+            lblChange.Font = new Font("Segoe UI", 14F, FontStyle.Bold);
+        }
 
         private async void FormPOS_Load(object? sender, EventArgs e) => await LoadProductsAsync();
         private void FormPOS_KeyDown(object? sender, KeyEventArgs e) { if (e.KeyCode == Keys.F9) { e.Handled = true; _ = CheckoutAsync(); } }
@@ -19,7 +28,7 @@ namespace MiniSupermarket.WinForms
         {
             if (gridProducts.CurrentRow?.DataBoundItem is ProductDto product) AddToCart(product, (int)nudQuantity.Value);
         }
-        private void btnCancel_Click(object? sender, EventArgs e) { _cart.Clear(); _customerId = null; lblCustomer.Text = "Khách lẻ"; txtCustomerSearch.Clear(); BindCart(); }
+        private void btnCancel_Click(object? sender, EventArgs e) { _cart.Clear(); _customerId = null; lblCustomer.Text = ""; txtCustomerSearch.Clear(); BindCart(); }
         private async void btnCheckout_Click(object? sender, EventArgs e) => await CheckoutAsync();
         private void txtCashReceived_TextChanged(object? sender, EventArgs e) => UpdateChange();
 
@@ -59,8 +68,9 @@ namespace MiniSupermarket.WinForms
         }
         private async Task FindCustomerAsync()
         {
-            var keyword = txtCustomerSearch.Text.Trim();
-            if (keyword.Length == 0) { _customerId = null; lblCustomer.Text = "Khách lẻ"; return; }
+            var keyword = new string(txtCustomerSearch.Text.Where(char.IsDigit).ToArray());
+            txtCustomerSearch.Text = keyword;
+            if (keyword.Length == 0) { _customerId = null; lblCustomer.Text = ""; return; }
             try
             {
                 using var client = CreateClient();
@@ -94,8 +104,7 @@ namespace MiniSupermarket.WinForms
         private void BindCart()
         {
             gridCart.DataSource = null; gridCart.DataSource = _cart.Select(item => new { item.Barcode, item.ProductName, item.Quantity, UnitPrice = item.UnitPrice, Subtotal = item.UnitPrice * item.Quantity }).ToList();
-            if (gridCart.Columns.Count > 0) { gridCart.Columns["Barcode"]!.HeaderText = "Mã vạch"; gridCart.Columns["ProductName"]!.HeaderText = "Sản phẩm"; gridCart.Columns["Quantity"]!.HeaderText = "Số lượng"; gridCart.Columns["UnitPrice"]!.HeaderText = "Đơn giá"; gridCart.Columns["Subtotal"]!.HeaderText = "Thành tiền"; gridCart.Columns["UnitPrice"]!.DefaultCellStyle.Format = "N0"; gridCart.Columns["Subtotal"]!.DefaultCellStyle.Format = "N0"; }
-            lblTotal.Text = $"Tổng: {_cart.Sum(item => item.UnitPrice * item.Quantity):N0} ₫"; UpdateChange();
+            lblTotal.Text = $"TỔNG TIỀN THANH TOÁN: {_cart.Sum(item => item.UnitPrice * item.Quantity):N0} ₫"; UpdateChange();
         }
         private void UpdateChange()
         {

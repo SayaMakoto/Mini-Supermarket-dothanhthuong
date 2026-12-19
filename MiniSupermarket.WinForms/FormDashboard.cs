@@ -12,7 +12,8 @@ namespace MiniSupermarket.WinForms
             var role = SessionManager.CurrentRole;
             lblAccount.Text = $"{SessionManager.CurrentUsername} · {role}";
             lblHeaderUser.Text = $"{SessionManager.CurrentUsername}   |   {role}";
-            Text = $"Nutri Mart POS - {role}";
+            Text = $"Nutri Mart | POS & Quản lý kho - {role}";
+            lblHeaderUser.Text = $"NUTRI MART   ·   {SessionManager.CurrentUsername}  |  {role}";
             ConfigureRoleNavigation(role);
             _navigationButtons.AddRange([btnPOS, btnCategories, btnProducts, btnCustomers, btnReports, btnUsers, btnOrders, btnOrderDetails]);
         }
@@ -56,7 +57,7 @@ namespace MiniSupermarket.WinForms
             childForm.TopLevel = false; childForm.FormBorderStyle = FormBorderStyle.None; childForm.Dock = DockStyle.Fill;
             contentPanel.Controls.Add(childForm); childForm.Show(); lblPageTitle.Text = title;
             foreach (var button in _navigationButtons)
-                button.BackColor = button == activeButton ? Color.FromArgb(52, 105, 82) : Color.FromArgb(31, 58, 48);
+                button.BackColor = button == activeButton ? Color.FromArgb(56, 121, 81) : Color.FromArgb(25, 61, 46);
         }
 
         private void btnLogout_Click(object? sender, EventArgs e)

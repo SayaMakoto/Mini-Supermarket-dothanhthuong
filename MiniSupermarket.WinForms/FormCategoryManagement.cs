@@ -50,6 +50,9 @@ namespace MiniSupermarket.WinForms
                 using var client = GetAuthenticatedClient();
                 var categories = await client.GetFromJsonAsync<List<CategoryDto>>("categories");
                 dgvCategories.DataSource = categories; // Gán nguồn dữ liệu cho bảng hiển thị
+                if (dgvCategories.Columns[nameof(CategoryDto.CategoryId)] is { } idColumn) idColumn.HeaderText = "Mã danh mục";
+                if (dgvCategories.Columns[nameof(CategoryDto.CategoryName)] is { } nameColumn) nameColumn.HeaderText = "Tên danh mục";
+                if (dgvCategories.Columns[nameof(CategoryDto.Description)] is { } descriptionColumn) descriptionColumn.HeaderText = "Mô tả";
             }
             catch (Exception ex)
             {

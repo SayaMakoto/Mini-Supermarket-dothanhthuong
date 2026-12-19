@@ -45,12 +45,12 @@ namespace MiniSupermarket.WinForms
 
             txtKeyword.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             txtKeyword.Location = new Point(300, 14); txtKeyword.Name = "txtKeyword";
-            txtKeyword.PlaceholderText = "Tìm username hoặc họ tên"; txtKeyword.Size = new Size(420, 27);
+            txtKeyword.PlaceholderText = "Tìm username hoặc họ tên"; txtKeyword.Size = new Size(400, 27);
             btnSearch.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             btnSearch.Location = new Point(718, 12); btnSearch.Name = "btnSearch"; btnSearch.Size = new Size(100, 32);
             btnSearch.Text = "Tìm kiếm"; btnSearch.Click += btnSearch_Click;
-            btnLoad.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            btnLoad.Location = new Point(826, 12); btnLoad.Name = "btnLoad"; btnLoad.Size = new Size(88, 32);
+            btnLoad.Anchor = AnchorStyles.Top | AnchorStyles.Left;
+            btnLoad.Location = new Point(12, 518); btnLoad.Name = "btnLoad"; btnLoad.Size = new Size(88, 32);
             btnLoad.Text = "Tải lại"; btnLoad.Click += btnLoad_Click;
 
             lblId.AutoSize = true; lblId.Location = new Point(12, 58); lblId.Name = "lblId"; lblId.Text = "Mã tài khoản"; txtId.Location = new Point(12, 81); txtId.Name = "txtId"; txtId.ReadOnly = true; txtId.Size = new Size(250, 27);
@@ -64,8 +64,9 @@ namespace MiniSupermarket.WinForms
             btnUpdate.Location = new Point(96, 438); btnUpdate.Name = "btnUpdate"; btnUpdate.Size = new Size(94, 32); btnUpdate.Text = "Cập nhật"; btnUpdate.Click += btnUpdate_Click;
             btnDelete.Location = new Point(198, 438); btnDelete.Name = "btnDelete"; btnDelete.Size = new Size(75, 32); btnDelete.Text = "Xóa"; btnDelete.Click += btnDelete_Click;
             btnResetPassword.Location = new Point(12, 478); btnResetPassword.Name = "btnResetPassword"; btnResetPassword.Size = new Size(128, 32); btnResetPassword.Text = "Đặt lại mật khẩu"; btnResetPassword.Click += btnResetPassword_Click;
-            btnToggleLock.Location = new Point(146, 478); btnToggleLock.Name = "btnToggleLock"; btnToggleLock.Size = new Size(127, 32); btnToggleLock.Text = "Khóa / Mở khóa"; btnToggleLock.Click += btnToggleLock_Click;
-            btnClear.Location = new Point(12, 518); btnClear.Name = "btnClear"; btnClear.Size = new Size(100, 32); btnClear.Text = "Xóa trắng"; btnClear.Click += btnClear_Click;
+            
+            btnToggleLock.Location = new Point(158, 478); btnToggleLock.Name = "btnToggleLock"; btnToggleLock.Size = new Size(140, 32); btnToggleLock.Text = "Khóa / Mở khóa"; btnToggleLock.Click += btnToggleLock_Click;
+            
 
             dgvUsers.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             dgvUsers.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill; dgvUsers.Location = new Point(300, 58);
@@ -73,7 +74,7 @@ namespace MiniSupermarket.WinForms
             dgvUsers.SelectionMode = DataGridViewSelectionMode.FullRowSelect; dgvUsers.Size = new Size(668, 495); dgvUsers.CellClick += dgvUsers_CellClick;
 
             AutoScaleDimensions = new SizeF(8F, 20F); AutoScaleMode = AutoScaleMode.Font; ClientSize = new Size(980, 565);
-            Controls.Add(dgvUsers); Controls.Add(btnClear); Controls.Add(btnToggleLock); Controls.Add(btnResetPassword); Controls.Add(btnDelete); Controls.Add(btnUpdate); Controls.Add(btnAdd);
+            Controls.Add(dgvUsers);  Controls.Add(btnToggleLock); Controls.Add(btnResetPassword); Controls.Add(btnDelete); Controls.Add(btnUpdate); Controls.Add(btnAdd);
             Controls.Add(chkActive); Controls.Add(cboRole); Controls.Add(txtPassword); Controls.Add(txtFullName); Controls.Add(txtUsername); Controls.Add(txtId);
             Controls.Add(lblRole); Controls.Add(lblPassword); Controls.Add(lblFullName); Controls.Add(lblUsername); Controls.Add(lblId);
             Controls.Add(btnLoad); Controls.Add(btnSearch); Controls.Add(txtKeyword);
