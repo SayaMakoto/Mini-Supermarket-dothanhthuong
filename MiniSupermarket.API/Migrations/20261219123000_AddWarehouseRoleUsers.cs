@@ -12,23 +12,28 @@ namespace MiniSupermarket.API.Migrations
     {
         protected override void Up(MigrationBuilder migrationBuilder)
         {
-            migrationBuilder.InsertData(
-                table: "Users",
-                columns: new[] { "UserId", "CreatedAt", "FullName", "IsActive", "PasswordHash", "Role", "Username" },
-                values: new object[,]
-                {
-                    { 16, new DateTime(2026, 1, 1, 0, 0, 0, DateTimeKind.Utc), "Quản lý kho", true, "AQAAAAIAAYagAAAAEP/u3cy7qpmId2ZVRDMiEQATuyeSjQjdufk+HT7wYI1x8QinBo43HQIrbE/4b2NX7g==", "Warehouse", "warehouse" },
-                    { 17, new DateTime(2026, 1, 1, 0, 0, 0, DateTimeKind.Utc), "Nguyễn Minh Khoa", true, "AQAAAAIAAYagAAAAEP/u3cy7qpmId2ZVRDMiEQATuyeSjQjdufk+HT7wYI1x8QinBo43HQIrbE/4b2NX7g==", "Warehouse", "warehouse01" },
-                    { 18, new DateTime(2026, 1, 1, 0, 0, 0, DateTimeKind.Utc), "Trần Ngọc Hân", true, "AQAAAAIAAYagAAAAEP/u3cy7qpmId2ZVRDMiEQATuyeSjQjdufk+HT7wYI1x8QinBo43HQIrbE/4b2NX7g==", "Warehouse", "warehouse02" },
-                    { 19, new DateTime(2026, 1, 1, 0, 0, 0, DateTimeKind.Utc), "Lê Quốc Thịnh", true, "AQAAAAIAAYagAAAAEP/u3cy7qpmId2ZVRDMiEQATuyeSjQjdufk+HT7wYI1x8QinBo43HQIrbE/4b2NX7g==", "Warehouse", "warehouse03" },
-                    { 20, new DateTime(2026, 1, 1, 0, 0, 0, DateTimeKind.Utc), "Phạm Thùy Trang", true, "AQAAAAIAAYagAAAAEP/u3cy7qpmId2ZVRDMiEQATuyeSjQjdufk+HT7wYI1x8QinBo43HQIrbE/4b2NX7g==", "Warehouse", "warehouse04" }
-                });
+            migrationBuilder.Sql("""
+                SET IDENTITY_INSERT [Users] ON;
+                BEGIN TRY
+                    INSERT INTO [Users] ([UserId], [CreatedAt], [FullName], [IsActive], [PasswordHash], [Role], [Username])
+                    VALUES
+                    (16, '2026-01-01T00:00:00.0000000', N'Quản lý kho', 1, N'AQAAAAIAAYagAAAAEP/u3cy7qpmId2ZVRDMiEQATuyeSjQjdufk+HT7wYI1x8QinBo43HQIrbE/4b2NX7g==', N'Warehouse', N'warehouse'),
+                    (17, '2026-01-01T00:00:00.0000000', N'Nguyễn Minh Khoa', 1, N'AQAAAAIAAYagAAAAEP/u3cy7qpmId2ZVRDMiEQATuyeSjQjdufk+HT7wYI1x8QinBo43HQIrbE/4b2NX7g==', N'Warehouse', N'warehouse01'),
+                    (18, '2026-01-01T00:00:00.0000000', N'Trần Ngọc Hân', 1, N'AQAAAAIAAYagAAAAEP/u3cy7qpmId2ZVRDMiEQATuyeSjQjdufk+HT7wYI1x8QinBo43HQIrbE/4b2NX7g==', N'Warehouse', N'warehouse02'),
+                    (19, '2026-01-01T00:00:00.0000000', N'Lê Quốc Thịnh', 1, N'AQAAAAIAAYagAAAAEP/u3cy7qpmId2ZVRDMiEQATuyeSjQjdufk+HT7wYI1x8QinBo43HQIrbE/4b2NX7g==', N'Warehouse', N'warehouse03'),
+                    (20, '2026-01-01T00:00:00.0000000', N'Phạm Thùy Trang', 1, N'AQAAAAIAAYagAAAAEP/u3cy7qpmId2ZVRDMiEQATuyeSjQjdufk+HT7wYI1x8QinBo43HQIrbE/4b2NX7g==', N'Warehouse', N'warehouse04');
+                    SET IDENTITY_INSERT [Users] OFF;
+                END TRY
+                BEGIN CATCH
+                    SET IDENTITY_INSERT [Users] OFF;
+                    THROW;
+                END CATCH;
+                """);
         }
 
         protected override void Down(MigrationBuilder migrationBuilder)
         {
-            for (var userId = 16; userId <= 20; userId++)
-                migrationBuilder.DeleteData(table: "Users", keyColumn: "UserId", keyValue: userId);
+            migrationBuilder.Sql("DELETE FROM [Users] WHERE [UserId] BETWEEN 16 AND 20;");
         }
     }
 }

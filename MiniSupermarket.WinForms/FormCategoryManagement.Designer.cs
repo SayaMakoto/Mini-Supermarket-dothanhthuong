@@ -1,4 +1,4 @@
-﻿namespace MiniSupermarket.WinForms
+namespace MiniSupermarket.WinForms
 {
     partial class FormCategoryManagement
     {
@@ -113,8 +113,8 @@
             // 
             // btnLoad
             // 
-            btnLoad.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            btnLoad.Location = new Point(826, 12);
+            btnLoad.Anchor = AnchorStyles.Top | AnchorStyles.Left;
+            btnLoad.Location = new Point(12, 478);
             btnLoad.Name = "btnLoad";
             btnLoad.Size = new Size(88, 32);
             btnLoad.TabIndex = 5;
@@ -165,12 +165,10 @@
             //
             // btnClear
             //
-            btnClear.Location = new Point(12, 478);
+            
             btnClear.Name = "btnClear";
             btnClear.Size = new Size(100, 32);
-            btnClear.Text = "Xóa trắng";
             btnClear.UseVisualStyleBackColor = true;
-            btnClear.Click += btnClear_Click;
             // 
             // FormCategoryManagement
             // 
@@ -181,7 +179,7 @@
             Controls.Add(lblId);
             Controls.Add(lblCategoryName);
             Controls.Add(lblDescription);
-            Controls.Add(btnClear);
+            
             Controls.Add(btnSearch);
             Controls.Add(btnDelete);
             Controls.Add(btnUpdate);

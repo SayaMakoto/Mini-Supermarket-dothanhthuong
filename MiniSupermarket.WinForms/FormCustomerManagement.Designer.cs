@@ -1,4 +1,4 @@
-﻿namespace MiniSupermarket.WinForms
+namespace MiniSupermarket.WinForms
 {
     partial class FormCustomerManagement
     {
@@ -159,8 +159,8 @@
             // 
             // btnLoad
             // 
-            btnLoad.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            btnLoad.Location = new Point(826, 12);
+            btnLoad.Anchor = AnchorStyles.Top | AnchorStyles.Left;
+            btnLoad.Location = new Point(12, 478);
             btnLoad.Name = "btnLoad";
             btnLoad.Size = new Size(88, 32);
             btnLoad.TabIndex = 9;
@@ -198,8 +198,7 @@
             btnDelete.Text = "Xóa";
             btnDelete.UseVisualStyleBackColor = true;
             btnDelete.Click += btnDelete_Click;
-            btnClear.Location = new Point(12, 478); btnClear.Name = "btnClear"; btnClear.Size = new Size(100, 32);
-            btnClear.Text = "Xóa trắng"; btnClear.UseVisualStyleBackColor = true; btnClear.Click += btnClear_Click;
+            
             // 
             // FormCustomerManagement
             // 
@@ -208,7 +207,7 @@
             ClientSize = new Size(980, 565);
             MinimumSize = new Size(950, 520);
             Controls.Add(lblMembershipRank); Controls.Add(lblRewardPoints); Controls.Add(lblAddress);
-            Controls.Add(lblPhoneNumber); Controls.Add(lblCustomerName); Controls.Add(lblCustomerId); Controls.Add(btnClear);
+            Controls.Add(lblPhoneNumber); Controls.Add(lblCustomerName); Controls.Add(lblCustomerId); 
             Controls.Add(btnDelete);
             Controls.Add(btnUpdate);
             Controls.Add(btnAdd);

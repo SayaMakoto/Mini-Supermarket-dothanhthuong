@@ -34,15 +34,55 @@ MiniSupermarket.API/
 
 MiniSupermarket.WinForms/
 ├── FormLogin.cs                          # Màn hình đăng nhập
-├── FormDashboard.cs                      # Sidebar và vùng hiển thị form quản lý
+├── FormDashboard.cs                      # Main shell: sidebar, header và vùng nội dung form con
+├── FormDashboard.Designer.cs             # Bố cục shell, menu và contentPanel
 ├── FormPOS.cs                            # Quét mã, giỏ hàng, tìm khách và thanh toán
 ├── FormQuickReport.cs                    # Báo cáo nhanh dành cho Admin
 ├── FormCategoryManagement.cs             # CRUD và tìm kiếm danh mục
 ├── FormProductManagement.cs              # CRUD và tìm kiếm sản phẩm
 ├── FormCustomerManagement.cs             # CRUD và tìm kiếm khách hàng
+├── FormUserManagement.cs                 # Quản lý tài khoản (Admin)
+├── FormOrderManagement.cs                # Quản lý hóa đơn (Admin)
+├── FormOrderDetailManagement.cs          # Quản lý chi tiết hóa đơn (Admin)
 ├── SessionManager.cs                     # Lưu JWT, role và kết thúc phiên
 └── Program.cs                            # Khởi chạy FormLogin khi mở ứng dụng
 ```
+
+## Kiến trúc WinForms: FormMainShell
+
+`FormDashboard` đảm nhiệm vai trò **Main Shell** sau khi đăng nhập (có thể hiểu là `FormMainShell`). Form gồm sidebar điều hướng, thanh tiêu đề và `contentPanel` làm vùng hiển thị nội dung. Shell đọc vai trò từ `SessionManager`, lọc các nút menu, rồi nạp form được chọn vào `contentPanel`.
+
+Điều hướng dùng `ShowChildForm(Form childForm, string title, Button activeButton)`: shell gỡ, đóng và giải phóng form cũ; form mới được đặt `TopLevel = false`, bỏ viền, `Dock = Fill` rồi thêm vào panel. Shell cập nhật tiêu đề trang và trạng thái nút menu. Khi đăng xuất, phiên được xóa và người dùng trở lại màn hình đăng nhập.
+
+### Danh sách Form con được mở động
+
+| Form con | Mục menu | Vai trò |
+| --- | --- | --- |
+| `FormPOS` | Bán hàng POS | Admin, Cashier |
+| `FormCategoryManagement` | Quản lý Danh mục | Admin, Warehouse |
+| `FormProductManagement` | Quản lý Sản phẩm | Admin, Warehouse |
+| `FormCustomerManagement` | Quản lý Khách hàng | Admin, Cashier |
+| `FormQuickReport` | Báo cáo nhanh | Admin |
+| `FormUserManagement` | Quản lý Tài khoản | Admin |
+| `FormOrderManagement` | Quản lý Hóa đơn | Admin |
+| `FormOrderDetailManagement` | Chi tiết hóa đơn | Admin |
+
+Màn hình mặc định sau đăng nhập: Admin mở danh mục, Cashier mở POS, Warehouse mở quản lý sản phẩm.
+
+### Ma trận phân quyền menu
+
+| Chức năng | Admin | Cashier | Warehouse |
+| --- |:---:|:---:|:---:|
+| Bán hàng POS | ✓ | ✓ | — |
+| Quản lý danh mục | ✓ | — | ✓ |
+| Quản lý sản phẩm | ✓ | — | ✓ |
+| Quản lý khách hàng | ✓ | ✓ | — |
+| Báo cáo doanh thu | ✓ | — | — |
+| Quản lý tài khoản | ✓ | — | — |
+| Quản lý hóa đơn | ✓ | — | — |
+| Chi tiết hóa đơn | ✓ | — | — |
+
+Ma trận trên mô tả menu WinForms. Backend vẫn kiểm tra quyền API; một số thao tác như xóa hoặc cập nhật có giới hạn riêng theo vai trò như mô tả ở mục [Bảo mật và phân quyền JWT](#bảo-mật-và-phân-quyền-jwt).
 
 ## Bảo mật và phân quyền JWT
 
