@@ -98,9 +98,16 @@ namespace MiniSupermarket.WinForms
             if (e.RowIndex < 0 || dgvOrders.Rows[e.RowIndex].DataBoundItem is not OrderDto order) return;
             txtOrderId.Text = order.OrderId.ToString();
             dtpOrderDate.Value = order.OrderDate.ToLocalTime();
-            cboUser.SelectedValue = order.UserId;
-            if (order.CustomerId.HasValue) cboCustomer.SelectedValue = order.CustomerId.Value;
-            else cboCustomer.SelectedIndex = 0;
+            if (cboUser.Items.Count > 0)
+                cboUser.SelectedValue = order.UserId;
+
+            if (cboCustomer.Items.Count > 0)
+            {
+                if (order.CustomerId.HasValue)
+                    cboCustomer.SelectedValue = order.CustomerId.Value;
+                else
+                    cboCustomer.SelectedIndex = 0;
+            }
             txtTotal.Text = order.TotalAmount.ToString("N0");
         }
 
