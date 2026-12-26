@@ -10,12 +10,20 @@ namespace MiniSupermarket.WinForms
         {
             InitializeComponent();
             ManagementFormStyle.Apply(this);
+            if (SessionManager.CurrentRole == "Cashier")
+            {
+                foreach (var control in new Control[] { lblId, txtDetailId, lblOrder, cboOrder, lblProduct, cboProduct, lblQuantity, txtQuantity, lblUnitPrice, txtUnitPrice, lblSubtotal, txtSubtotal, btnAdd, btnUpdate, btnDelete, btnClear })
+                    control.Visible = false;
+                dgvDetails.Location = new Point(12, 58);
+                dgvDetails.Size = new Size(ClientSize.Width - 24, ClientSize.Height - 70);
+                dgvDetails.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            }
         }
 
         private async void FormOrderDetailManagement_Load(object? sender, EventArgs e)
         {
             btnDelete.Enabled = SessionManager.CurrentRole == "Admin";
-            await LoadLookupsAsync();
+            if (SessionManager.CurrentRole == "Admin") await LoadLookupsAsync();
             _lookupsLoaded = true;
             await LoadDetailsAsync();
         }

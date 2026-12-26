@@ -22,12 +22,12 @@ namespace MiniSupermarket.WinForms
         {
             btnPOS.Visible = role is "Admin" or "Cashier";
             btnCategories.Visible = role is "Admin" or "Warehouse";
-            btnProducts.Visible = role is "Admin" or "Warehouse";
+            btnProducts.Visible = role is "Admin" or "Warehouse" or "Cashier";
             btnCustomers.Visible = role is "Admin" or "Cashier";
             btnReports.Visible = role == "Admin";
             btnUsers.Visible = role == "Admin";
-            btnOrders.Visible = role == "Admin";
-            btnOrderDetails.Visible = role == "Admin";
+            btnOrders.Visible = role is "Admin" or "Cashier";
+            btnOrderDetails.Visible = role is "Admin" or "Cashier";
         }
 
         private void FormDashboard_Load(object? sender, EventArgs e)
