@@ -21,12 +21,21 @@ MiniSupermarket.API/
 │   ├── ProductsController.cs             # API CRUD sản phẩm, chỉ Admin được xóa
 │   ├── CustomersController.cs            # API EF Core cho khách hàng, chỉ Admin được xóa
 │   ├── UsersController.cs                 # Quản lý tài khoản, chỉ Admin
-│   ├── OrdersController.cs                # Quản lý hóa đơn và checkout POS
-│   └── OrderDetailsController.cs           # Quản lý chi tiết hóa đơn
+│   ├── OrdersController.cs                # Quản lý hóa đơn và checkout EF Core
+│   ├── CheckoutController.cs              # Checkout ADO.NET và hủy đơn bằng SqlTransaction
+│   ├── AdoProductController.cs            # Tra cứu barcode và DataTable bằng ADO.NET
+│   ├── ReportsController.cs               # Báo cáo gọi Stored Procedure
+│   └── OrderDetailsController.cs          # Quản lý chi tiết hóa đơn
 ├── Models/
 │   ├── Category.cs
 │   ├── Product.cs
-│   └── Customer.cs                       # Model khách hàng và Data Annotations
+│   ├── Customer.cs                        # Model khách hàng và Data Annotations
+│   ├── CheckoutDtos.cs                    # DTO cho checkout POS
+│   ├── CashierRevenueDto.cs               # DTO báo cáo doanh thu thu ngân
+│   ├── RevenueByDateRangeDto.cs           # DTO báo cáo theo ngày
+│   └── TopSellingProductDto.cs            # DTO top sản phẩm bán chạy
+├── Sql/
+│   └── Tiet3_StoredProcedures.sql         # Stored Procedures cho báo cáo
 ├── Data/
 │   └── SupermarketDbContext.cs            # DbSet và dữ liệu seed
 ├── Migrations/                            # Lịch sử thay đổi schema EF Core
@@ -46,6 +55,10 @@ MiniSupermarket.WinForms/
 ├── FormOrderDetailManagement.cs          # Quản lý chi tiết hóa đơn (Admin)
 ├── SessionManager.cs                     # Lưu JWT, role và kết thúc phiên
 └── Program.cs                            # Khởi chạy FormLogin khi mở ứng dụng
+
+Lab05_Tiet1_AdoNet/
+├── Program.cs                            # Menu chạy bài thực hành ADO.NET
+└── Exercises/                            # Scalar, NonQuery, DataReader, Transaction
 ```
 
 ## Kiến trúc WinForms: FormMainShell
@@ -99,7 +112,9 @@ Ma trận trên mô tả menu WinForms. Backend vẫn kiểm tra quyền API; m�
 - `Admin` có toàn quyền; `Cashier` có POS và khách hàng; `Warehouse` thao tác danh mục và sản phẩm. Backend kiểm tra vai trò theo từng thao tác.
 - Warehouse được thêm/cập nhật danh mục và sản phẩm; thao tác xóa chỉ Admin. Cashier không được sửa hoặc xóa sản phẩm.
 - Các endpoint khách hàng cho phép Admin và Cashier; riêng `DELETE /api/customers/{id}` chỉ cho phép Admin.
-- `POST /api/orders/checkout` tạo hóa đơn, chi tiết hóa đơn và trừ tồn kho trong một transaction.
+- `POST /api/orders/checkout` tạo hóa đơn, chi tiết hóa đơn, trừ tồn kho và tích điểm bằng EF Core transaction.
+- `POST /api/checkout` thực hiện checkout bằng ADO.NET `SqlTransaction`; yêu cầu JWT Admin hoặc Cashier.
+- `DELETE /api/checkout/cancel/{orderId}` hoàn kho, trừ điểm đã phát và xóa hóa đơn trong một `SqlTransaction`.
 - API người dùng chỉ cho phép Admin; form hỗ trợ thêm, cập nhật, đặt lại mật khẩu và khóa/mở khóa tài khoản.
 - Cashier bị khóa nút Xóa khách hàng trên giao diện; quyền xóa cũng được kiểm tra ở Backend.
 - Cashier cũng bị khóa nút Xóa sản phẩm trên giao diện; Backend tiếp tục kiểm tra role Admin cho endpoint xóa.
@@ -159,6 +174,62 @@ Không cần chạy lại `Add-Migration AddCustomersTable` nếu migration này
 | DELETE | `/api/customers/{id}` | Xóa khách hàng, chỉ Admin |
 
 Các API khách hàng cần JWT của Admin hoặc Cashier; quyền xóa được giới hạn ở cả giao diện WinForms và Backend. Có thể kiểm tra các endpoint trên Swagger UI sau khi chạy `Update-Database` và đăng nhập lấy token.
+
+## Thực hành ADO.NET, Stored Procedure và giao dịch POS
+
+### Project bài thực hành Console
+
+`Lab05_Tiet1_AdoNet` là project Console riêng để chạy các ví dụ ADO.NET; connection string dùng database `DoThanhThuongMiniSupermarketDb`. Chọn project này làm Startup Project rồi chạy bằng **Ctrl+F5**.
+
+| Mục | Bài thực hành | Nội dung |
+| --- | --- | --- |
+| 1 | Đếm sản phẩm | `ExecuteScalar()` |
+| 2 | Cập nhật tồn kho | `ExecuteNonQuery()` và `SqlParameter` |
+| 3 | Đọc danh sách sản phẩm | `SqlDataReader` |
+| 4 | Mô phỏng rollback | `SqlTransaction`, `Commit()` và `Rollback()` |
+
+Bài 4 trừ tạm 5 sản phẩm ID 1 rồi cố ý phát sinh lỗi. Sau khi chạy, tồn kho phải giữ nguyên do transaction được rollback.
+
+### API ADO.NET tra cứu sản phẩm
+
+`AdoProductController` dùng connection string `DefaultConnection` và schema hiện có của bảng `Products`.
+
+| Phương thức | Endpoint | Nội dung |
+| --- | --- | --- |
+| GET | `/api/ado-products/barcode/{barcode}` | Dùng `SqlDataReader` tra sản phẩm theo barcode |
+| GET | `/api/ado-products/disconnected-cache` | Dùng `SqlDataAdapter.Fill()` nạp `DataTable` |
+| GET | `/api/ado-products/filter-stock?minStock=50` | Lọc tồn kho bằng parameter và `SqlDataReader` |
+| GET | `/api/ado-products/category-counts` | Trả `categoryId`, `categoryName`, `total` |
+
+Barcode seed của sản phẩm ID 1 là `8938501000011`.
+
+### Stored Procedure và báo cáo
+
+Chạy file `MiniSupermarket.API/Sql/Tiet3_StoredProcedures.sql` trong SSMS trên database `DoThanhThuongMiniSupermarketDb` trước khi gọi Reports. File tạo `sp_GetRevenueByCashier`, `sp_GetRevenueByDateRange` và `sp_GetTop5SellingProducts`.
+
+Schema project dùng `Orders.OrderDate`, `Orders.TotalAmount`, `Orders.UserId`; procedure nối `Users` để lấy username và lọc vai trò Cashier. Số lượng thu ngân có thể khác ví dụ bài giảng vì project có bộ dữ liệu seed riêng.
+
+| Phương thức | Endpoint | Nội dung |
+| --- | --- | --- |
+| GET | `/api/reports/revenue-by-cashier` | Số hóa đơn, doanh thu và `totalPointsAwarded` theo thu ngân |
+| GET | `/api/reports/revenue-by-date-range?fromDate=...&toDate=...` | Báo cáo theo khoảng ngày |
+| GET | `/api/reports/top-5-selling-products` | Top 5 sản phẩm theo số lượng bán |
+
+### Checkout, tích điểm và hủy hóa đơn
+
+Model `Order` có trường `RewardPointsAwarded`, thêm bằng migration `AddRewardPointsAwardedToOrders`. Nếu database chưa cập nhật, chọn `MiniSupermarket.API` làm Default project trong Package Manager Console rồi chạy `Update-Database`.
+
+Quy tắc tích điểm: **mỗi 10.000đ thanh toán được 1 điểm, làm tròn xuống**. Chỉ hóa đơn có khách hàng mới được tích điểm. Điểm phát sinh lưu trên hóa đơn và cộng vào `Customers.RewardPoints` trong transaction. Hóa đơn cũ được migration gán 0 điểm.
+
+`CheckoutDtos.cs` định nghĩa body checkout. API lấy thu ngân từ JWT và giá sản phẩm từ database; client gửi `customerId` (có thể null), `cashReceived` và `items` gồm `productId`, `quantity`.
+
+| Phương thức | Endpoint | Nội dung và quyền |
+| --- | --- | --- |
+| POST | `/api/checkout` | ADO.NET transaction tạo hóa đơn, chi tiết, trừ kho và cộng điểm; JWT Admin/Cashier |
+| DELETE | `/api/checkout/cancel/{orderId}` | Hoàn kho, trừ điểm, xóa chi tiết và hóa đơn; Cashier chỉ hủy đơn do mình lập, Admin hủy mọi đơn |
+| POST | `/api/orders/checkout` | Checkout hiện có bằng EF Core transaction |
+
+Để kiểm thử rollback, đặt sản phẩm còn đủ hàng trước sản phẩm vượt tồn kho. Khi API trả lỗi, hóa đơn không được lưu, tồn kho và điểm phải giữ nguyên. Khi thử hủy hóa đơn, dùng hóa đơn vừa tạo để tránh xóa dữ liệu seed hoặc hóa đơn cần giữ.
 
 ## Chạy ứng dụng
 
