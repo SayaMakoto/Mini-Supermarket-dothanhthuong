@@ -321,6 +321,9 @@ namespace MiniSupermarket.API.Migrations
                     b.Property<DateTime>("OrderDate")
                         .HasColumnType("datetime2");
 
+                    b.Property<int>("RewardPointsAwarded")
+                        .HasColumnType("int");
+
                     b.Property<decimal>("TotalAmount")
                         .HasColumnType("decimal(18,2)");
 
@@ -341,6 +344,7 @@ namespace MiniSupermarket.API.Migrations
                             OrderId = 1,
                             CustomerId = 1,
                             OrderDate = new DateTime(2026, 12, 1, 9, 0, 0, 0, DateTimeKind.Utc),
+                            RewardPointsAwarded = 0,
                             TotalAmount = 28500m,
                             UserId = 1
                         },
@@ -349,6 +353,7 @@ namespace MiniSupermarket.API.Migrations
                             OrderId = 2,
                             CustomerId = 2,
                             OrderDate = new DateTime(2026, 12, 2, 9, 30, 0, 0, DateTimeKind.Utc),
+                            RewardPointsAwarded = 0,
                             TotalAmount = 18000m,
                             UserId = 2
                         },
@@ -357,6 +362,7 @@ namespace MiniSupermarket.API.Migrations
                             OrderId = 3,
                             CustomerId = 3,
                             OrderDate = new DateTime(2026, 12, 3, 10, 0, 0, 0, DateTimeKind.Utc),
+                            RewardPointsAwarded = 0,
                             TotalAmount = 32000m,
                             UserId = 3
                         },
@@ -365,6 +371,7 @@ namespace MiniSupermarket.API.Migrations
                             OrderId = 4,
                             CustomerId = 4,
                             OrderDate = new DateTime(2026, 12, 4, 10, 30, 0, 0, DateTimeKind.Utc),
+                            RewardPointsAwarded = 0,
                             TotalAmount = 55000m,
                             UserId = 4
                         },
@@ -373,6 +380,7 @@ namespace MiniSupermarket.API.Migrations
                             OrderId = 5,
                             CustomerId = 5,
                             OrderDate = new DateTime(2026, 12, 5, 11, 0, 0, 0, DateTimeKind.Utc),
+                            RewardPointsAwarded = 0,
                             TotalAmount = 25000m,
                             UserId = 5
                         },
@@ -381,6 +389,7 @@ namespace MiniSupermarket.API.Migrations
                             OrderId = 6,
                             CustomerId = 6,
                             OrderDate = new DateTime(2026, 12, 6, 11, 30, 0, 0, DateTimeKind.Utc),
+                            RewardPointsAwarded = 0,
                             TotalAmount = 30000m,
                             UserId = 6
                         },
@@ -389,6 +398,7 @@ namespace MiniSupermarket.API.Migrations
                             OrderId = 7,
                             CustomerId = 7,
                             OrderDate = new DateTime(2026, 12, 7, 12, 0, 0, 0, DateTimeKind.Utc),
+                            RewardPointsAwarded = 0,
                             TotalAmount = 89000m,
                             UserId = 7
                         },
@@ -397,6 +407,7 @@ namespace MiniSupermarket.API.Migrations
                             OrderId = 8,
                             CustomerId = 8,
                             OrderDate = new DateTime(2026, 12, 8, 12, 30, 0, 0, DateTimeKind.Utc),
+                            RewardPointsAwarded = 0,
                             TotalAmount = 35000m,
                             UserId = 8
                         },
@@ -405,6 +416,7 @@ namespace MiniSupermarket.API.Migrations
                             OrderId = 9,
                             CustomerId = 9,
                             OrderDate = new DateTime(2026, 12, 9, 13, 0, 0, 0, DateTimeKind.Utc),
+                            RewardPointsAwarded = 0,
                             TotalAmount = 220000m,
                             UserId = 9
                         },
@@ -413,6 +425,7 @@ namespace MiniSupermarket.API.Migrations
                             OrderId = 10,
                             CustomerId = 10,
                             OrderDate = new DateTime(2026, 12, 10, 13, 30, 0, 0, DateTimeKind.Utc),
+                            RewardPointsAwarded = 0,
                             TotalAmount = 36000m,
                             UserId = 10
                         },
@@ -421,6 +434,7 @@ namespace MiniSupermarket.API.Migrations
                             OrderId = 11,
                             CustomerId = 11,
                             OrderDate = new DateTime(2026, 12, 11, 14, 0, 0, 0, DateTimeKind.Utc),
+                            RewardPointsAwarded = 0,
                             TotalAmount = 8500m,
                             UserId = 11
                         },
@@ -429,6 +443,7 @@ namespace MiniSupermarket.API.Migrations
                             OrderId = 12,
                             CustomerId = 12,
                             OrderDate = new DateTime(2026, 12, 12, 14, 30, 0, 0, DateTimeKind.Utc),
+                            RewardPointsAwarded = 0,
                             TotalAmount = 42000m,
                             UserId = 12
                         },
@@ -437,6 +452,7 @@ namespace MiniSupermarket.API.Migrations
                             OrderId = 13,
                             CustomerId = 13,
                             OrderDate = new DateTime(2026, 12, 13, 15, 0, 0, 0, DateTimeKind.Utc),
+                            RewardPointsAwarded = 0,
                             TotalAmount = 45000m,
                             UserId = 13
                         },
@@ -445,6 +461,7 @@ namespace MiniSupermarket.API.Migrations
                             OrderId = 14,
                             CustomerId = 14,
                             OrderDate = new DateTime(2026, 12, 14, 15, 30, 0, 0, DateTimeKind.Utc),
+                            RewardPointsAwarded = 0,
                             TotalAmount = 120000m,
                             UserId = 14
                         },
@@ -453,6 +470,7 @@ namespace MiniSupermarket.API.Migrations
                             OrderId = 15,
                             CustomerId = 15,
                             OrderDate = new DateTime(2026, 12, 15, 16, 0, 0, 0, DateTimeKind.Utc),
+                            RewardPointsAwarded = 0,
                             TotalAmount = 28500m,
                             UserId = 15
                         });
