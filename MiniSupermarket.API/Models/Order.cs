@@ -17,6 +17,9 @@ namespace MiniSupermarket.API.Models
         [Column(TypeName = "decimal(18,2)")]
         public decimal TotalAmount { get; set; }
 
+        // Điểm thưởng phát sinh từ chính hóa đơn này (10.000đ = 1 điểm).
+        public int RewardPointsAwarded { get; set; }
+
         [Range(1, int.MaxValue)]
         public int UserId { get; set; }
 

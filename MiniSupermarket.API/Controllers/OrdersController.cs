@@ -170,10 +170,23 @@ namespace MiniSupermarket.API.Controllers
             if (request.CashReceived < order.TotalAmount)
                 return BadRequest(new { message = "Tiền khách đưa chưa đủ thanh toán!", total = order.TotalAmount });
 
+            // Chỉ tích điểm cho hóa đơn gắn với khách hàng thành viên; làm tròn xuống.
+            order.RewardPointsAwarded = request.CustomerId.HasValue
+                ? (int)(order.TotalAmount / 10_000m)
+                : 0;
+
+            if (request.CustomerId.HasValue && order.RewardPointsAwarded > 0)
+            {
+                var customer = await _context.Customers
+                    .SingleAsync(item => item.CustomerId == request.CustomerId.Value);
+                customer.RewardPoints += order.RewardPointsAwarded;
+            }
+
             await _context.SaveChangesAsync();
             await transaction.CommitAsync();
             return Ok(new { orderId = order.OrderId, total = order.TotalAmount,
-                cashReceived = request.CashReceived, change = request.CashReceived - order.TotalAmount });
+                cashReceived = request.CashReceived, change = request.CashReceived - order.TotalAmount,
+                rewardPointsAwarded = order.RewardPointsAwarded });
         }
 
         [HttpPut("{id:int}")]
