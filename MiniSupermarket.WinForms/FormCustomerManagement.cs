@@ -231,12 +231,17 @@ namespace MiniSupermarket.WinForms
 
         private void ConfigureCustomerGrid()
         {
-            SetColumn("CustomerId", "Mã", 50);
-            SetColumn("CustomerName", "Tên khách hàng", 125);
-            SetColumn("PhoneNumber", "Số điện thoại", 95);
-            SetColumn("Address", "Địa chỉ", 115);
-            SetColumn("RewardPoints", "Điểm", 70);
-            SetColumn("MembershipRank", "Hạng", 70);
+            dataGridView1.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            dataGridView1.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.None;
+            dataGridView1.DefaultCellStyle.WrapMode = DataGridViewTriState.False;
+            dataGridView1.ColumnHeadersDefaultCellStyle.WrapMode = DataGridViewTriState.False;
+            dataGridView1.RowTemplate.Height = 30;
+            SetColumn("CustomerId", "Mã", 7);
+            SetColumn("CustomerName", "Tên khách hàng", 15);
+            SetColumn("PhoneNumber", "Số điện thoại", 13);
+            SetColumn("Address", "Địa chỉ", 45);
+            SetColumn("RewardPoints", "Điểm", 10);
+            SetColumn("MembershipRank", "Hạng", 12);
         }
 
         private void SetColumn(string name, string headerText, float fillWeight)
@@ -247,6 +252,16 @@ namespace MiniSupermarket.WinForms
             var column = dataGridView1.Columns[name];
             column.HeaderText = headerText;
             column.FillWeight = fillWeight;
+            column.MinimumWidth = name switch
+            {
+                "CustomerId" => 65,
+                "CustomerName" => 145,
+                "PhoneNumber" => 115,
+                "Address" => 250,
+                "RewardPoints" => 75,
+                "MembershipRank" => 90,
+                _ => 60
+            };
         }
 
         private string GetSelectedRank() =>

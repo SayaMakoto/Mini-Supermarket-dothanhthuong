@@ -11,6 +11,14 @@ namespace MiniSupermarket.WinForms
             ManagementFormStyle.Apply(this);
             Text = $"Quản lý Sản phẩm - Quyền hiện tại: {SessionManager.CurrentRole}";
             _nudStock.Value = 0;
+            if (SessionManager.CurrentRole == "Cashier")
+            {
+                foreach (var control in new Control[] { _lblId, _txtId, _lblBarcode, _txtBarcode, _lblName, _txtName, _lblPrice, _nudPrice, _lblStock, _nudStock, _lblCategory, _cboCategory, _btnAdd, _btnUpdate, _btnDelete, _btnClear })
+                    control.Visible = false;
+                _grid.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+                _grid.Location = new Point(12, 58);
+                _grid.Size = new Size(ClientSize.Width - 24, ClientSize.Height - 70);
+            }
         }
 
         private async void FormProductManagement_Load(object? sender, EventArgs e)
