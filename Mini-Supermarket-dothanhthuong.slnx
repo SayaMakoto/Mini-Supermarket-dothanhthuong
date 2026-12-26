@@ -1,4 +1,7 @@
 <Solution>
+  <Folder Name="/MiniSupermarket_Lab05/">
+    <Project Path="Lab05_Tiet1_AdoNet/Lab05_Tiet1_AdoNet.csproj" Id="bf986d7e-1972-45bb-9e94-75445a2f5a26" />
+  </Folder>
   <Project Path="MiniSupermarket.API/MiniSupermarket.API.csproj" Id="4e2b69af-748f-4791-b667-84de9fe1aff3" />
   <Project Path="MiniSupermarket.WinForms/MiniSupermarket.WinForms.csproj" Id="a8ebba74-ded8-4e87-9e64-03d228a1707a" />
 </Solution>
