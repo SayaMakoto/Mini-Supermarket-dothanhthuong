@@ -120,7 +120,7 @@ namespace MiniSupermarket.API.Controllers
 
         // POST: api/orders/checkout - Tạo hóa đơn và trừ tồn kho trong cùng một giao dịch
         [HttpPost("checkout")]
-        public async Task<IActionResult> Checkout([FromBody] CheckoutRequest request)
+        public async Task<IActionResult> Checkout([FromBody] CheckoutRequestDto request)
         {
             if (request.Items == null || request.Items.Count == 0)
                 return BadRequest(new { message = "Giỏ hàng đang trống!" });
@@ -250,19 +250,4 @@ namespace MiniSupermarket.API.Controllers
         public string CustomerName { get; set; } = string.Empty;
     }
 
-    public class CheckoutRequest
-    {
-        public int? CustomerId { get; set; }
-        [System.ComponentModel.DataAnnotations.Range(typeof(decimal), "0", "999999999")]
-        public decimal CashReceived { get; set; }
-        public List<CheckoutItem> Items { get; set; } = [];
-    }
-
-    public class CheckoutItem
-    {
-        [System.ComponentModel.DataAnnotations.Range(1, int.MaxValue)]
-        public int ProductId { get; set; }
-        [System.ComponentModel.DataAnnotations.Range(1, 100000)]
-        public int Quantity { get; set; }
-    }
 }
